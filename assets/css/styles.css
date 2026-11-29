@@ -457,3 +457,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lb button{position:absolute;background:none;border:0;color:#fff;font:700 40px/1 var(--display);cursor:pointer;padding:16px 22px}
 .lb .x{top:8px;right:8px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
 .lb button:hover{color:var(--hot)}
+
+.tk h2{font-size:clamp(40px,6vw,104px);line-height:.92;max-width:14ch}
+.tk-list{margin:clamp(36px,4.5vw,72px) 0 0;display:grid}
+.tk-list>div{display:grid;grid-template-columns:repeat(12,1fr);gap:16px 24px;border-top:2px solid currentColor;padding:22px 0 26px}
+.tk-list dt{grid-column:1/5;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(14px,1.1vw,17px)}
+.tk-list dd{grid-column:5/13;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:clamp(19px,1.7vw,28px);font-family:var(--display);font-weight:600;line-height:1.15}
+.tk-list dd span::before{content:"";display:inline-block;width:9px;height:9px;background:var(--hot);margin-right:10px}
+@media(max-width:900px){.tk-list dt,.tk-list dd{grid-column:1/-1}}

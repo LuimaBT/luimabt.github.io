@@ -438,3 +438,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.found .gal figure{height:auto}.found .gal img{aspect-ratio:3/4}.found .gal .wide img{aspect-ratio:4/3}.found .gal figure:last-of-type{grid-column:1/-1}.found .gal figure:last-of-type img{aspect-ratio:16/10}}
 .found .gal{grid-auto-rows:auto}
 @media(min-width:901px){.found .gal{grid-template-rows:clamp(320px,38vw,580px)}.found .gal figure{height:100%}}
+
+/* Foundation gallery: larger tiles, click to expand */
+@media(min-width:901px){
+.found .gal{grid-template-columns:repeat(3,1fr);grid-template-rows:clamp(380px,46vw,720px) clamp(420px,42vw,660px)}
+.found .gal .wide{grid-column:1/-1}
+.found .gal .wide img{object-position:50% 60%}
+}
+.found .gal figure{cursor:zoom-in}
+.found .gal img{transition:transform .8s var(--ease)}
+.found .gal figure:hover img{transform:scale(1.04)}
+.found .gal figcaption::after{content:" +";color:var(--hot)}
+.lb{border:0;padding:0;background:rgba(15,15,14,.96);max-width:none;max-height:none;width:100vw;height:100vh;color:#fff}
+.lb::backdrop{background:rgba(15,15,14,.96)}
+.lb[open]{display:grid;place-items:center}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;display:block}
+.lb p{margin:14px 0 0;font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:700 40px/1 var(--display);cursor:pointer;padding:16px 22px}
+.lb .x{top:8px;right:8px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
+.lb button:hover{color:var(--hot)}

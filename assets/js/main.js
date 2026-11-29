@@ -47,3 +47,20 @@
     if(ctl) ctl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;rl.scrollBy({left:b.dataset.dir*rl.clientWidth*.9,behavior:'smooth'})});
   });
 })();
+
+/* Foundation gallery lightbox */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.found .gal figure'));
+  if(!figs.length||!window.HTMLDialogElement)return;
+  var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Image viewer');
+  d.innerHTML='<div><img alt=""><p></p></div><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>';
+  document.body.appendChild(d);
+  var im=d.querySelector('img'),cp=d.querySelector('p'),i=0;
+  function show(n){i=(n+figs.length)%figs.length;var f=figs[i].querySelector('img');im.src=f.currentSrc||f.src;im.alt=f.alt;cp.textContent=figs[i].querySelector('figcaption').textContent;}
+  figs.forEach(function(f,n){f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('click',function(){show(n);d.showModal();});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n);d.showModal();}});});
+  d.querySelector('.x').onclick=function(){d.close();};
+  d.querySelector('.pv').onclick=function(){show(i-1);};
+  d.querySelector('.nx').onclick=function(){show(i+1);};
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+})();

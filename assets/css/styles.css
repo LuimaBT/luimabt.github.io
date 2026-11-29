@@ -426,3 +426,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .hero .s4{align-content:center;gap:6px}
 .hero .s4 svg{width:56%;justify-self:center}
 .hero .s4 span{font:800 clamp(10px,1vw,14px)/1 var(--display);color:#101B3A;text-align:center;letter-spacing:-.01em}
+
+.found .gal{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(10px,1.2vw,20px);margin-top:clamp(40px,5vw,80px);align-items:stretch}
+.found .gal figure{margin:0;position:relative;overflow:hidden;min-height:0}
+.found .gal img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4}
+.found .gal .wide img{aspect-ratio:auto}
+.found .gal figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper,#EEE9DD);font:700 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px}
+@media(max-width:900px){.found .gal{grid-template-columns:1fr 1fr}.found .gal .wide{grid-column:1/-1}.found .gal .wide img{aspect-ratio:4/3}}
+.found .gal figure{height:clamp(320px,38vw,580px)}
+.found .gal img{aspect-ratio:auto}
+@media(max-width:900px){.found .gal figure{height:auto}.found .gal img{aspect-ratio:3/4}.found .gal .wide img{aspect-ratio:4/3}.found .gal figure:last-of-type{grid-column:1/-1}.found .gal figure:last-of-type img{aspect-ratio:16/10}}
+.found .gal{grid-auto-rows:auto}
+@media(min-width:901px){.found .gal{grid-template-rows:clamp(320px,38vw,580px)}.found .gal figure{height:100%}}

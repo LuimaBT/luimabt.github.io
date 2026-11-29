@@ -140,94 +140,118 @@
           <li><b>The report</b>Quotes in the candidate’s own words, what was covered, and what still needs a human conversation. No score, no ranking.</li>
           <li><b>Status</b>A working demo, built around a project manager role. The recruiter setup is next.</li>
         </ul>
-              <div class="mock two" aria-label="EVA design screens: live call and candidate report">
-          <div class="scr win">
-            <div class="bar"><i></i><i></i><i></i><span>EVA · Project Manager role</span><em><u></u>04:12</em></div>
-            <div class="body call">
-              <div class="turn a"><b>EVA</b><p>Tell me about a time a date moved on you. What did you do first?</p></div>
-              <div class="wave" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>
-              <div class="turn c"><b>Candidate</b><p>I told the client the same day, with two options and what each one cost…</p></div>
-              <div class="ctl"><span>Mute</span><span class="end">End call</span></div>
+        <div class="mock" aria-label="EVA design mockup: candidate list and report">
+          <div class="ap eva">
+            <div class="chrome"><i></i><i></i><i></i><div class="url">app.eva.example / roles / project-manager</div></div>
+            <div class="shell">
+              <aside>
+                <div class="logo"><b>E</b>EVA</div>
+                <nav><a><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7h6M5 10h4"/></svg></span>Roles</a><a class="on"><span class="ic"><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.5"/><path d="M1.5 13c.5-2.5 2.5-3.5 4.5-3.5s4 1 4.5 3.5"/><circle cx="12" cy="6.5" r="1.8"/></svg></span>Candidates</a><a><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span>Reports</a><a><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="5" width="12" height="8" rx="1.5"/><path d="M6 5V3h4v2"/></svg></span>Role brief</a><a><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg></span>Settings</a></nav>
+                <div class="rolebox"><small>Active role</small><b>Project Manager</b><span>Company brief attached</span></div>
+              </aside>
+              <section class="list">
+                <header><h6>Candidates <span>38</span></h6><div class="srch">Search candidates</div></header>
+                <div class="tabs"><a class="on">All</a><a>Report ready <u>14</u></a><a>Scheduled <u>9</u></a><a>Invited <u>15</u></a></div>
+                <ul>
+                  <li class="sel"><i class="av a">MT</i><div><b>Maya Torres</b><small>Call · 24 Nov, 10:15</small></div><em>7:42</em><span class="bd ok">Report ready</span></li>
+                  <li class=""><i class="av b">DO</i><div><b>Daniel Okafor</b><small>Call · 24 Nov, 09:30</small></div><em>9:05</em><span class="bd ok">Report ready</span></li>
+                  <li class=""><i class="av c">SL</i><div><b>Sofia Lindqvist</b><small>Call · 23 Nov, 17:40</small></div><em>6:18</em><span class="bd ok">Report ready</span></li>
+                  <li class=""><i class="av d">AM</i><div><b>Arjun Mehta</b><small>Call in progress</small></div><em>2:31</em><span class="bd live">In progress</span></li>
+                  <li class=""><i class="av e">CN</i><div><b>Clara Novak</b><small>Call · 26 Nov, 11:00</small></div><em>–</em><span class="bd sch">Scheduled</span></li>
+                  <li class=""><i class="av f">JR</i><div><b>Jonas Reiter</b><small>Invite sent 22 Nov</small></div><em>–</em><span class="bd inv">Invited</span></li>
+                </ul>
+              </section>
+              <section class="detail">
+                <div class="dh"><i class="av a">MT</i><div><b>Maya Torres</b><small>Call completed · 7 min 42 s · 24 Nov</small></div></div>
+                <div class="aud"><button aria-label="Play"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor" stroke="none"/></svg></button><div class="wv"><u style="height:30%"></u><u style="height:55%"></u><u style="height:40%"></u><u style="height:75%"></u><u style="height:50%"></u><u style="height:90%"></u><u style="height:60%"></u><u style="height:35%"></u><u style="height:70%"></u><u style="height:45%"></u><u style="height:80%"></u><u style="height:55%"></u><u style="height:30%"></u><u style="height:65%"></u><u style="height:40%"></u><u style="height:25%"></u><u style="height:50%"></u><u style="height:35%"></u><u class="o" style="height:20%"></u><u class="o" style="height:30%"></u><u class="o" style="height:22%"></u><u class="o" style="height:28%"></u><u class="o" style="height:18%"></u><u class="o" style="height:26%"></u></div><span>2:14 / 7:42</span></div>
+                <h6>Covered in the call</h6>
+                <div class="tg"><span>Planning</span><span>Supplier management</span><span>Risk and delays</span><span>Client updates</span></div>
+                <h6>In their own words</h6>
+                <blockquote><time>01:52</time>“I kept four suppliers on one tracker and told the client early when a date would slip.”</blockquote>
+                <blockquote><time>04:36</time>“When the budget moved, I went back to scope first and asked what could wait.”</blockquote>
+                <h6>Still needs a person</h6>
+                <ul class="need"><li>Budget ownership and sign-off</li><li>Team size and reporting lines</li></ul>
+                <div class="act"><button class="pri">Share with hiring manager</button><button>Export</button></div>
+              </section>
             </div>
-            <small class="scap">Live call · sample content</small>
           </div>
-          <div class="scr win">
-            <div class="bar"><i></i><i></i><i></i><span>Candidate report</span></div>
-            <div class="body rep">
-              <h5>Project Manager · first call</h5>
-              <div class="chips"><span>Planning</span><span>Suppliers</span><span>Risk</span><span>Client updates</span></div>
-              <blockquote>“I kept four suppliers on one tracker and told the client early when a date would slip.”</blockquote>
-              <div class="need"><b>Needs a human conversation</b><ul><li>Budget ownership</li><li>Team size and reporting lines</li></ul></div>
-              <div class="nos"><span>No score</span><span>No ranking</span></div>
-            </div>
-            <small class="scap">Report · sample content</small>
-          </div>
+          <p class="mnote">Design mockup · sample candidates and content</p>
         </div>
       </article>
-      <article class="idea reveal">
+      <article class="idea lead reveal">
         <span class="pill">In development</span>
         <h3>Home Base HQ</h3>
         <p>A private family app for two: schedules, travel, play dates, documents and renewals, and budgets. Minimal and built to be read.</p>
-        <div class="mock two ph" aria-label="Home Base HQ design screens: Today and Money">
-          <div class="scr phone">
-            <div class="notch"></div>
-            <div class="body today">
-              <h5>Today</h5><span class="sub">Saturday</span>
-              <ul><li><i class="l">L</i>School run<span>08:30</span></li><li><i class="e">E</i>Dentist<span>10:30</span></li><li><i class="l">L</i>Lunch<span>14:00</span></li></ul>
-              <div class="cards"><div><b>3</b>Bills due</div><div><b>2</b>Renewals</div></div>
-            </div>
-            <small class="scap">Today · sample data</small>
-          </div>
-          <div class="scr phone">
-            <div class="notch"></div>
-            <div class="body money">
-              <h5>Money</h5><span class="sub">This month</span>
-              <div class="flow"><u style="height:38%"></u><u style="height:62%"></u><u style="height:48%"></u><u style="height:80%" class="hot"></u><u style="height:55%"></u><u style="height:30%"></u></div>
-              <ul><li>Rent<span class="ok">Paid</span></li><li>Internet<span>3 Dec</span></li><li>Insurance<span>9 Dec</span></li></ul>
-            </div>
-            <small class="scap">Money · sample data</small>
-          </div>
-          <div class="scr phone">
-            <div class="notch"></div>
-            <div class="body docs">
-              <h5>Documents</h5><span class="sub">Renewals</span>
-              <ul><li>Passport<span class="soon">12d</span></li><li>Car cover<span>3 wks</span></li><li>Residency<span>5 mo</span></li></ul>
-              <div class="due"><b>Next up</b>Passport renewal</div>
-            </div>
-            <small class="scap">Documents · sample data</small>
-          </div>
-        </div>
         <ul>
           <li><b>Today</b>One view of everyone’s day, birthdays, and summary cards that can be customised.</li>
           <li><b>How it runs</b>Hosted on an always-on Mac and synced to both iPhones from anywhere, with two-way Google Calendar sync.</li>
           <li><b>Status</b>Design first. Mockups of Today, Documents and Money come before any build.</li>
         </ul>
+        <div class="mock" aria-label="Home Base HQ design mockup: Today, Money and Documents on iPhone">
+          <div class="phones"><div class="iph"><div class="di"></div><div class="sb"><b>9:41</b><span class="si"><u></u><u></u><u></u><s></s></span></div><div class="scrn"><h6>Today</h6><p class="dt">Saturday 29 November</p>
+<div class="seg"><span class="on">Everyone</span><span>L</span><span>E</span></div>
+<div class="grp"><div class="gh">Schedule</div>
+<div class="ev"><time>08:30</time><i style="background:#3A6EA5"></i><div><b>School drop-off</b><small>L</small></div></div>
+<div class="ev"><time>10:30</time><i style="background:#D9623B"></i><div><b>Dentist</b><small>E · Clínica Dental</small></div></div>
+<div class="ev"><time>14:00</time><i style="background:#3A6EA5"></i><div><b>Birthday lunch</b><small>Everyone</small></div></div></div>
+<div class="two"><div class="sc"><small>Bills due</small><b>3</b><span>Next: 3 Dec</span></div><div class="sc"><small>Renewals</small><b>2</b><span>Passport, 12 days</span></div></div>
+</div><div class="tb"><span class="on"><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></span>Today</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg></span>Calendar</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span>Documents</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><path d="M12 4.5A4.5 4.5 0 1 0 12 11.5M3 7h6M3 9.5h6"/></svg></span>Money</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg></span>More</span></div></div><div class="iph"><div class="di"></div><div class="sb"><b>9:41</b><span class="si"><u></u><u></u><u></u><s></s></span></div><div class="scrn"><h6>Money</h6><p class="dt">November</p>
+<div class="card"><small>Left this month</small><b>€1,240</b><span>of €3,100 budget</span>
+<div class="ch"><u style="height:46%"></u><u style="height:62%"></u><u style="height:38%"></u><u style="height:78%"></u><u class="o" style="height:90%"></u><u style="height:52%"></u></div></div>
+<div class="grp"><div class="gh">Bills</div>
+<div class="bl"><b>Rent</b><small>1 Nov</small><span class="pl ok">Paid</span></div>
+<div class="bl"><b>Internet</b><small>3 Dec</small><span class="pl due">Due in 4 days</span></div>
+<div class="bl"><b>Home insurance</b><small>9 Dec</small><span class="pl">Upcoming</span></div>
+<div class="bl"><b>Electricity</b><small>28 Nov</small><span class="pl ok">Paid</span></div></div>
+</div><div class="tb"><span class=""><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></span>Today</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg></span>Calendar</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span>Documents</span><span class="on"><span class="ic"><svg viewBox="0 0 16 16"><path d="M12 4.5A4.5 4.5 0 1 0 12 11.5M3 7h6M3 9.5h6"/></svg></span>Money</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg></span>More</span></div></div><div class="iph"><div class="di"></div><div class="sb"><b>9:41</b><span class="si"><u></u><u></u><u></u><s></s></span></div><div class="scrn"><h6>Documents</h6><div class="sf">Search documents</div>
+<div class="grp"><div class="gh">Renewals</div>
+<div class="dc"><i><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></i><div><b>Passport</b><small>Expires 11 Dec</small></div><span class="pl due">12 days</span></div>
+<div class="dc"><i><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></i><div><b>Car insurance</b><small>Renews 20 Dec</small></div><span class="pl">3 weeks</span></div>
+<div class="dc"><i><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></i><div><b>Residency card</b><small>Expires 14 Apr</small></div><span class="pl">5 months</span></div></div>
+<div class="grp"><div class="gh">Recently added</div>
+<div class="dc"><i><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></i><div><b>Tenancy agreement</b><small>PDF · both of us</small></div></div></div>
+</div><div class="tb"><span class=""><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg></span>Today</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg></span>Calendar</span><span class="on"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span>Documents</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><path d="M12 4.5A4.5 4.5 0 1 0 12 11.5M3 7h6M3 9.5h6"/></svg></span>Money</span><span class=""><span class="ic"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg></span>More</span></div></div></div>
+          <p class="mnote">Design mockup · sample data</p>
+        </div>
       </article>
-      <article class="idea reveal">
+      <article class="idea lead reveal">
         <span class="pill">In development</span>
         <h3>Sports video analysis</h3>
         <p>From a game link to a scouting report that coaching staff and players can read on a phone, a tablet or a screen.</p>
-        <div class="mock one" aria-label="Sports video analysis design screens: import, overview and pattern report">
-          <div class="scr win">
-            <div class="bar"><i></i><i></i><i></i><span>Game workspace</span></div>
-            <div class="body vid">
-              <div class="imp"><span>Paste a game link</span><em>https://…</em><b>Import</b></div>
-              <div class="stage">
-                <div class="court"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="2" y="2" width="196" height="116" fill="none" stroke="#6E6B63" stroke-width="2"/><path d="M2 36h40v48H2M198 36h-40v48h40" fill="none" stroke="#6E6B63" stroke-width="2"/><circle cx="100" cy="60" r="16" fill="none" stroke="#6E6B63" stroke-width="2"/><path d="M40 90 Q70 70 96 58" fill="none" stroke="#E8380D" stroke-width="3" stroke-dasharray="5 4"/><circle cx="40" cy="90" r="5" fill="#0F0F0E"/><circle cx="96" cy="58" r="5" fill="#E8380D"/></svg></div>
-                <ol class="plays"><li class="on"><span>Pick and roll</span><u style="width:88%"></u></li><li><span>Transition</span><u style="width:60%"></u></li><li><span>Post-up</span><u style="width:36%"></u></li></ol>
-              </div>
-              <div class="tl" aria-hidden="true"><u style="left:8%"></u><u style="left:21%"></u><u style="left:37%" class="on"></u><u style="left:52%"></u><u style="left:68%"></u><u style="left:84%"></u></div>
-              <div class="modes"><span class="on">Automatic</span><span>Custom situation</span></div>
-            </div>
-            <small class="scap">Auto overview and pattern report · sample data</small>
-          </div>
-        </div>
         <ul>
           <li><b>Import</b>Paste a link to a game, from a team server or a video platform. No big files to load.</li>
           <li><b>Analysis</b>Automatic mode surfaces top plays and cuts clips. Custom mode builds the specific situations a scout needs.</li>
           <li><b>Reports</b>One summary for staff and players. Each player gets a personal link, filtered by position and role, with notes and questions for the coach.</li>
           <li><b>Status</b>Basketball first. Five screens designed so far; player view and live session mode are next.</li>
         </ul>
+        <div class="mock" aria-label="Sports video analysis design mockup: game workspace">
+          <div class="ap va">
+            <div class="top"><div class="lg"><b></b>Game workspace</div><div class="imp"><span class="ic"><svg viewBox="0 0 16 16"><path d="M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-1 1M9 7a3 3 0 0 0-4 0L3 9a3 3 0 0 0 4 4l1-1"/></svg></span><span>https://games.example.net/season/g14</span><em>Imported</em></div><div class="md"><a class="on">Automatic</a><a>Custom situation</a></div></div>
+            <div class="body">
+              <aside><small>Games</small><a class="on"><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3v10M10 3v10M2 8h12"/></svg></span>Game 14 · Home</a><a><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3v10M10 3v10M2 8h12"/></svg></span>Game 13 · Away</a><a><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3v10M10 3v10M2 8h12"/></svg></span>Game 12 · Home</a><small>Reports</small><a><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span>Scouting report</a><a><span class="ic"><svg viewBox="0 0 16 16"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.1M2.5 8h.1M2.5 12h.1"/></svg></span>Clip library</a></aside>
+              <section class="stage">
+                <div class="vp">
+                  <svg viewBox="0 0 400 220" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A222C"/><stop offset="1" stop-color="#10151B"/></linearGradient></defs><rect width="400" height="220" fill="url(#fl)"/><g fill="none" stroke="#3A4757" stroke-width="2"><rect x="20" y="16" width="360" height="188"/><path d="M20 62h80v96H20M380 62h-80v96h80"/><circle cx="200" cy="110" r="30"/><path d="M200 16v188"/></g><path d="M120 150 Q150 118 190 104" fill="none" stroke="#F5A524" stroke-width="3" stroke-dasharray="7 5"/><path d="M150 82 L196 100" fill="none" stroke="#4C8DFF" stroke-width="3"/><g><circle cx="120" cy="150" r="9" fill="#fff"/><circle cx="150" cy="82" r="9" fill="#4C8DFF"/><circle cx="190" cy="104" r="9" fill="#F5A524"/><circle cx="238" cy="132" r="9" fill="#C7CED8" opacity=".6"/><circle cx="268" cy="86" r="9" fill="#C7CED8" opacity=".6"/></g></svg>
+                  <div class="ov"><span class="tag">Pick and roll</span><span class="qt">Q2 · 07:41</span></div>
+                  <div class="ctrl"><button aria-label="Play"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor" stroke="none"/></svg></button><div class="sk"><u style="width:34%"></u></div><span>41:12 / 2:03:40</span></div>
+                </div>
+                <div class="tl"><div class="trk"><u style="left:6%;background:#4C8DFF"></u><u style="left:14%;background:#F5A524"></u><u style="left:22%;background:#4C8DFF"></u><u style="left:31%;background:#3DD68C"></u><u style="left:34%;background:#F5A524" class="cur"></u><u style="left:47%;background:#4C8DFF"></u><u style="left:58%;background:#3DD68C"></u><u style="left:66%;background:#F5A524"></u><u style="left:79%;background:#4C8DFF"></u><u style="left:90%;background:#3DD68C"></u></div><div class="lgd"><span><i style="background:#F5A524"></i>Pick and roll</span><span><i style="background:#4C8DFF"></i>Transition</span><span><i style="background:#3DD68C"></i>Post-up</span></div></div>
+              </section>
+              <section class="side">
+                <div class="sh"><b>Top plays</b><small>Found automatically</small></div>
+                <ul>
+                  <li class="on"><div class="th"><svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#1B222B"/><path d="M0 14h18v32H0M100 14H82v32h18" fill="none" stroke="#33404E" stroke-width="1.4"/><circle cx="50" cy="30" r="9" fill="none" stroke="#33404E" stroke-width="1.4"/><path d="M22 44 Q43 30 64 28" fill="none" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="4 3"/><circle cx="22" cy="44" r="3.2" fill="#fff"/><circle cx="64" cy="28" r="3.2" fill="#4C8DFF"/></svg><time>Q2 07:41</time></div><div><b>Pick and roll, left wing</b><small>Pick and roll · Score</small></div></li>
+                  <li class=""><div class="th"><svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#1B222B"/><path d="M0 14h18v32H0M100 14H82v32h18" fill="none" stroke="#33404E" stroke-width="1.4"/><circle cx="50" cy="30" r="9" fill="none" stroke="#33404E" stroke-width="1.4"/><path d="M22 44 Q43 30 64 28" fill="none" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="4 3"/><circle cx="22" cy="44" r="3.2" fill="#fff"/><circle cx="64" cy="28" r="3.2" fill="#4C8DFF"/></svg><time>Q1 03:12</time></div><div><b>Early offense after steal</b><small>Transition · Score</small></div></li>
+                  <li class=""><div class="th"><svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#1B222B"/><path d="M0 14h18v32H0M100 14H82v32h18" fill="none" stroke="#33404E" stroke-width="1.4"/><circle cx="50" cy="30" r="9" fill="none" stroke="#33404E" stroke-width="1.4"/><path d="M22 44 Q43 30 64 28" fill="none" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="4 3"/><circle cx="22" cy="44" r="3.2" fill="#fff"/><circle cx="64" cy="28" r="3.2" fill="#4C8DFF"/></svg><time>Q3 09:55</time></div><div><b>Post-up, right block</b><small>Post-up · Foul</small></div></li>
+                  <li class=""><div class="th"><svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#1B222B"/><path d="M0 14h18v32H0M100 14H82v32h18" fill="none" stroke="#33404E" stroke-width="1.4"/><circle cx="50" cy="30" r="9" fill="none" stroke="#33404E" stroke-width="1.4"/><path d="M22 44 Q43 30 64 28" fill="none" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="4 3"/><circle cx="22" cy="44" r="3.2" fill="#fff"/><circle cx="64" cy="28" r="3.2" fill="#4C8DFF"/></svg><time>Q4 02:08</time></div><div><b>Pick and roll, top</b><small>Pick and roll · Turnover</small></div></li>
+                </ul>
+                <div class="ps"><b>Pattern summary</b><div><span>Pick and roll</span><u style="width:88%"></u></div><div><span>Transition</span><u style="width:60%"></u></div><div><span>Post-up</span><u style="width:36%"></u></div></div>
+                <button class="pri">Create scouting report</button>
+              </section>
+            </div>
+          </div>
+          <p class="mnote">Design mockup · sample game data</p>
+        </div>
       </article>
     </div>
   </div>

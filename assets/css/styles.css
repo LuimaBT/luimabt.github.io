@@ -65,8 +65,9 @@ section{position:relative}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .hero .shots{grid-column:8/13;position:relative;aspect-ratio:4/5.3}
 .hero .shots img{position:absolute;object-fit:cover;box-shadow:0 30px 60px -28px rgba(15,15,14,.55)}
-.hero .s1{left:0;top:0;width:74%;height:82%;animation:fadeup 1.2s .15s var(--ease) both}
-.hero .s2{right:0;bottom:0;width:52%;height:50%;animation:fadeup 1.2s .35s var(--ease) both}
+.hero .s1{left:0;top:0;width:64%;height:72%;animation:fadeup 1.2s .15s var(--ease) both}
+.hero .s3{right:0;top:7%;width:33%;aspect-ratio:1;background:#fff;animation:fadeup 1.2s .25s var(--ease) both}
+.hero .s2{right:0;bottom:0;width:68%;height:34%;object-position:50% 60%;background:#fff;animation:fadeup 1.2s .35s var(--ease) both}
 .hero .tag{position:absolute;left:-4%;bottom:12%;background:var(--hot);color:var(--ink);padding:14px 20px;font-family:var(--display);font-weight:800;font-size:clamp(15px,1.3vw,20px);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-4deg);animation:stick .8s .9s var(--ease) both}
 @media(max-width:900px){.hero .copy,.hero .shots{grid-column:1/-1}.hero .shots{margin-top:48px;aspect-ratio:4/4}}
 
@@ -410,3 +411,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @keyframes float{50%{transform:translateY(-10px) rotate(6deg)}}
 @keyframes draw{0%{stroke-dashoffset:100}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
 @media (prefers-reduced-motion:reduce){.rc *,.rc{animation:none!important}}
+
+.found h2{font-size:clamp(40px,6.4vw,112px);line-height:.92;max-width:16ch}
+.found .row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(36px,4.5vw,72px);align-items:start}
+.found .txt{grid-column:1/7}
+.found .fl{grid-column:8/13;list-style:none;margin:0;padding:0;display:grid;gap:0}
+.found .fl li{border-top:2px solid currentColor;padding:14px 0 18px;font-size:clamp(17px,1.2vw,20px)}
+.found .fl b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.72em;margin-bottom:6px}
+.found .note{margin-top:clamp(32px,4vw,56px)}
+@media(max-width:900px){.found .txt,.found .fl{grid-column:1/-1}}

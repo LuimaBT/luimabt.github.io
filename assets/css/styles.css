@@ -511,9 +511,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.hero .copy,.hero .wall{grid-column:1/-1}.hero .wall{grid-row:2}}
 
 /* Find out more CTA on AI cards */
-.idea .find{align-self:start;justify-self:start;display:inline-flex;align-items:center;gap:.6em;margin-top:22px;padding:13px 22px;border:2px solid var(--hot);background:var(--hot);color:var(--ink);font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--ease)}
-.idea .find:hover,.idea .find:focus-visible{background:transparent;color:#fff;transform:translateY(-2px)}
-.idea .find span{transition:transform .25s var(--ease)}.idea .find:hover span{transform:translateX(4px)}
+.find{align-self:start;justify-self:start;display:inline-flex;align-items:center;gap:.6em;margin-top:22px;padding:13px 22px;border:2px solid var(--hot);background:var(--hot);color:var(--ink);font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--ease)}
+.find:hover,.find:focus-visible{background:transparent;color:#fff;transform:translateY(-2px)}
+.find span{transition:transform .25s var(--ease)}.find:hover span{transform:translateX(4px)}
 /* AI product mockups: each in its own product UI language */
 .idea .mock{grid-column:1/-1;margin-top:6px}
 .idea .mnote{margin:12px 0 0;color:#8A8578;font-size:.8rem;letter-spacing:.02em}
@@ -645,3 +645,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .idea .eva,.idea .va{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.sec:not(.dark) .find:hover,.sec:not(.dark) .find:focus-visible{color:var(--ink)}
+.olhead .find,.sechead .find{margin-top:18px}
+.find{white-space:nowrap;width:max-content}
+.olhead .find{grid-column:1;grid-row:auto}
+.sechead .find{grid-column:1}

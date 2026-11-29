@@ -376,3 +376,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .xc-wide img{object-fit:contain;background:#fff}
 .xc-flyer img{background:#1B2668}
 .xc-pal{box-shadow:0 0 0 1px rgba(254,240,213,.5)}
+
+/* range cards: brand worlds + motion */
+.rc .tx{position:relative;z-index:2}
+.rc.ph{background-size:100%;transition:transform .5s var(--ease),background-size 1.2s var(--ease)}
+.rc.ph:hover{background-size:112%}
+.rc.xe{background:#1B2668;color:#FEF0D5}
+.rc.xe .deco{position:absolute;top:-8%;right:-16%;width:76%;aspect-ratio:1;z-index:1}
+.rc.xe .disc{display:block;width:100%;height:100%;border-radius:50%;background:#FEF0D5;padding:7%;animation:spin 48s linear infinite}
+.rc.xe .disc img{width:100%;height:100%;object-fit:contain;display:block}
+.rc.xe:hover .disc{animation-duration:10s}
+.rc.xe .rib{position:absolute;left:clamp(20px,2vw,32px);top:calc(clamp(20px,2vw,32px) + 2.4em);display:flex;gap:6px;z-index:2}
+.rc.xe .rib i{display:block;width:34px;height:10px;border-radius:2px;animation:rib 3.2s var(--ease) infinite}
+.rc.xe .rib i:nth-child(2){animation-delay:.18s}.rc.xe .rib i:nth-child(3){animation-delay:.36s}.rc.xe .rib i:nth-child(4){animation-delay:.54s}
+.rc.xe .go{color:#CE893B}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rib{0%,100%{transform:scaleX(.45);opacity:.6;transform-origin:left}45%{transform:scaleX(1);opacity:1;transform-origin:left}}
+.rc.vl{background:#FF5F1F;color:#101B3A}
+.rc.vl .n{align-self:flex-end;z-index:2}
+.rc.vl h3{font-family:'Bricolage',var(--display),sans-serif;font-weight:800;letter-spacing:-.04em}
+.rc.vl .cut{position:absolute;top:0;left:0;width:34%;aspect-ratio:1;background:#101B3A;border-bottom-right-radius:100%;transform-origin:0 0;animation:cut 4.8s var(--ease) infinite alternate;z-index:1}
+.rc.vl .cut span{position:absolute;top:15%;left:12%;color:#FF5F1F;font:700 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.rc.vl .bigmark{position:absolute;right:-4%;top:15%;width:42%;z-index:1;animation:float 6s ease-in-out infinite}
+.rc.vl .bigmark .v{stroke-dasharray:100;animation:draw 4.8s var(--ease) infinite}
+.rc.vl:hover .bigmark{animation-duration:2.4s}
+@keyframes cut{from{transform:scale(.8)}to{transform:scale(1.08)}}
+@keyframes float{50%{transform:translateY(-10px) rotate(6deg)}}
+@keyframes draw{0%{stroke-dashoffset:100}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){.rc *,.rc{animation:none!important}}

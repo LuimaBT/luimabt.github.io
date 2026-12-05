@@ -658,3 +658,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .nav li.lang b{color:var(--hot);font-weight:800}
 @media(max-width:820px){.nav ul li.lang{display:list-item}.nav ul{gap:14px}}
 html[lang=es] .hero h1{font-size:clamp(46px,6.9vw,124px)}
+
+/* client testimonials */
+.says{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px)}
+.says figure{margin:0;border-top:3px solid var(--ink);padding-top:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.says blockquote{margin:0;position:relative}
+.says blockquote p{margin:0 0 14px;font-size:1.08rem;line-height:1.55;color:var(--mute)}
+.says blockquote p.big{font-family:var(--display);font-weight:800;font-size:clamp(26px,2.9vw,44px);line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
+.says blockquote::before{content:"“";display:block;font-family:var(--display);font-weight:800;font-size:96px;line-height:.6;color:var(--hot);margin-bottom:10px}
+.says figcaption{display:flex;flex-direction:column;gap:3px;font-size:.92rem;color:var(--mute)}
+.says figcaption b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);font-size:1rem}
+@media(max-width:820px){.says{grid-template-columns:1fr}}

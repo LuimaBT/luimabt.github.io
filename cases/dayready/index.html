@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayReady: two kids, one plan | Luis Báez</title>
+<meta name="description" content="Case study: DayReady, a planner that builds two synchronised daily schedules for two children and shows working parents who is covering when. Built as a single-file MVP.">
+<meta name="theme-color" content="#FBFAF4">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --paper:#FBFAF4; --grid:#DCE6F5; --ink:#14213D; --ink-2:#4C5A78;
+  --blue:#2554E8; --blue-p:#DCE5FF; --orange:#FF7A1A; --orange-p:#FFE6D1; --green:#1F9D55; --green-p:#D8F3E3; --red:#D93B45; --red-p:#FFE0E2;
+  --disp:"Gabarito",system-ui,sans-serif; --sans:"Nunito Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue) var(--paper)}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--orange)}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+h1,h2,h3{font-family:var(--disp);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:900}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+p{max-width:62ch;text-wrap:pretty}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-size:.9375rem;flex-wrap:wrap}
+.bar nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink-2)}
+.bar a:hover{color:var(--ink);text-decoration:underline}
+.bar a[aria-current]{color:var(--blue);font-weight:800}
+
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem)}
+.hero h1{font-size:clamp(4rem,13vw,6rem)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .sub{font:800 clamp(1.4rem,3vw,2.1rem)/1.1 var(--disp);margin:.9rem 0 1.1rem;color:var(--orange)}
+.hero p.lede{font-size:1.2rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;padding:0;list-style:none}
+.chips li{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.2rem .75rem;font-weight:800;font-size:.85rem}
+.tl{width:100%;height:auto;display:block;margin-top:clamp(1.8rem,4vw,3rem);background:#fff;border:2px solid var(--ink);border-radius:14px}
+.tl .seg{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.loaded .tl .seg{animation:grow .7s var(--ease) forwards;animation-delay:calc(var(--i)*90ms + .2s)}
+@keyframes grow{to{transform:scaleX(1)}}
+.tl text{font:800 13px var(--disp);fill:#fff}
+.tl text.t{fill:var(--ink-2);font:700 12px var(--sans)}
+.tl text.l{fill:var(--ink);font:800 13px var(--disp)}
+
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.prose p+p{margin-top:1.1rem}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:clamp(1rem,3vw,2rem)}
+
+/* planner */
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin:1.3rem 0;padding:0;list-style:none;font-size:.9rem;font-weight:700}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend i{width:1rem;height:1rem;border-radius:4px;display:block}
+.plan{display:grid;gap:.5rem}
+.row{display:grid;grid-template-columns:4.2rem repeat(4,minmax(0,1fr)) 7.5rem;gap:.5rem;align-items:stretch}
+.row.h{font:800 .8rem var(--sans);color:var(--ink-2);align-items:end}
+.t{font:900 1.05rem var(--disp);padding-top:.75rem;font-variant-numeric:tabular-nums}
+.c{border-radius:10px;padding:.6rem .7rem;font-weight:700;font-size:.9rem;line-height:1.25;display:flex;align-items:center}
+.c.k1{background:var(--blue-p);color:#12308F;border:2px solid var(--blue)}
+.c.k2{background:var(--orange-p);color:#8A3A00;border:2px solid var(--orange)}
+button.p{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;padding:.6rem .7rem;font-weight:800;font-size:.85rem;display:flex;align-items:center;gap:.4rem;border:2px solid;transition:background .2s,border-color .2s,transform .15s var(--ease)}
+button.p:active{transform:scale(.97)}
+button.p:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.p[data-s="w"]{background:var(--green-p);border-color:var(--green);color:#0C5C30}
+button.p[data-s="k"]{background:var(--red-p);border-color:var(--red);color:#8E1B24}
+button.p svg{width:1rem;height:1rem;flex:none}
+.cov{border-radius:10px;padding:.6rem .7rem;font-size:.85rem;font-weight:800;display:flex;align-items:center;gap:.4rem;border:2px solid transparent}
+.cov.ok{color:var(--ink-2);border-color:var(--grid)}
+.cov.gap{background:var(--ink);color:#fff}
+.sumline{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:1.4rem;padding-top:1.2rem;border-top:2px solid var(--ink);font-weight:800}
+.sumline span b{font:900 1.6rem var(--disp);margin-right:.3rem;font-variant-numeric:tabular-nums}
+.sumline .alert{color:var(--red)}
+.note{font-size:.875rem;color:var(--ink-2);margin-top:1rem}
+
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.parts>div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1.3rem 1.4rem}
+.parts>div:nth-child(1){background:var(--blue);color:#fff;border-color:var(--blue)}
+.parts>div:nth-child(2){background:var(--orange);border-color:var(--orange);color:#1F0F00}
+.parts h3{margin-bottom:.4rem}
+.parts p{font-size:.975rem}
+.gapstory{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(1.5rem,5vw,3.5rem)}
+.gapstory h2{max-width:20ch}
+.gapstory p{color:#D4DBEE;margin-top:1rem}
+.gapstory .mark{display:inline-block;background:var(--green);color:#fff;padding:.05rem .5rem;border-radius:6px;font-weight:800}
+
+.road{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:2rem}
+.road li{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1.2rem}
+.road b{display:block;font:800 1.15rem/1.15 var(--disp);margin-bottom:.5rem}
+.road span{font-size:.92rem;color:var(--ink-2);display:block;line-height:1.45}
+.road li.n{background:var(--blue-p);border-color:var(--blue)}
+.q{margin-top:1.5rem;background:var(--orange-p);border:2px solid var(--orange);border-radius:16px;padding:1.2rem 1.4rem;font-weight:700;max-width:60ch}
+.status ul{list-style:none;padding:0;display:grid;gap:.6rem;margin-top:1.2rem}
+.status li{display:flex;gap:.7rem;align-items:baseline;font-weight:700}
+.status li::before{content:"";flex:none;width:.8rem;height:.8rem;border-radius:3px;border:2px solid var(--ink);transform:translateY(.12em)}
+.status li.y::before{background:var(--green);border-color:var(--green)}
+footer{padding:2.5rem 0 4rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:end}
+footer a.next{font:900 clamp(1.5rem,3vw,2.1rem)/1.1 var(--disp);letter-spacing:-.02em;text-decoration:none;color:var(--blue)}
+footer a.next:hover{color:var(--orange)}
+footer small{display:block;color:var(--ink-2);margin-bottom:.3rem}
+@media (max-width:900px){
+  .two,.parts{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr}
+  .row.h{display:none}
+  .row .t{grid-column:1/-1;padding-top:.9rem;border-top:2px solid var(--ink)}
+  .row .cov{grid-column:1/-1}
+  .row button.p::before{content:attr(data-l);font-size:.7rem;font-weight:800;opacity:.75;margin-right:.1rem}
+}
+@media (max-width:560px){.road{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .tl .seg{transform:scaleX(1)!important;animation:none!important}
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a href="../../">← Luis Báez</a>
+    <nav aria-label="Case studies">
+      <a href="../clavis/">Clavis</a>
+      <a href="../bloqo/">Bloqo</a>
+      <a href="../content-pipeline/">Content pipeline</a>
+      <a href="../hestia/">Hestia NEIBOR</a>
+      <a href="../dayready/" aria-current="page">DayReady</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Day<em>Ready</em></h1>
+    <p class="sub">Two kids. One plan.</p>
+    <p class="lede">A planner that builds two synchronised daily schedules for two children, then shows the two working parents who is covering at every hour.</p>
+    <ul class="chips"><li>Working MVP</li><li>One HTML file</li><li>No backend</li><li>Built on camera</li></ul>
+
+    <svg class="tl" viewBox="0 0 900 190" role="img" aria-label="A morning timeline from 8am to 2pm: the older child's lessons in blue, the younger child's activities in orange">
+      <text class="l" x="16" y="36">Older child</text>
+      <text class="l" x="16" y="96">Younger child</text>
+      <text class="l" x="16" y="139">Parents</text>
+      <g transform="translate(150,0)">
+        <g font-size="12">
+          <text class="t" x="0" y="168">8:00</text><text class="t" x="125" y="168">9:00</text><text class="t" x="250" y="168">10:00</text><text class="t" x="375" y="168">11:00</text><text class="t" x="500" y="168">12:00</text><text class="t" x="625" y="168">13:00</text><text class="t" x="745" y="168" text-anchor="end">14:00</text>
+        </g>
+        <rect class="seg" style="--i:0" x="0" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="10" y="36" style="--i:0">Maths</text>
+        <rect class="seg" style="--i:1" x="125" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="135" y="36">Czech</text>
+        <rect class="seg" style="--i:2" x="250" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="260" y="36">English</text>
+        <rect class="seg" style="--i:3" x="375" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="385" y="36">Reading</text>
+        <rect class="seg" style="--i:4" x="500" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="510" y="36">PE</text>
+        <rect class="seg" style="--i:5" x="625" y="14" width="120" height="34" rx="8" fill="#2554E8"/><text x="635" y="36">Spanish</text>
+
+        <rect class="seg" style="--i:1" x="0" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="10" y="96" fill="#1F0F00" style="fill:#1F0F00">Create</text>
+        <rect class="seg" style="--i:2" x="125" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="135" y="96" style="fill:#1F0F00">Build</text>
+        <rect class="seg" style="--i:3" x="250" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="260" y="96" style="fill:#1F0F00">Snack</text>
+        <rect class="seg" style="--i:4" x="375" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="385" y="96" style="fill:#1F0F00">Music</text>
+        <rect class="seg" style="--i:5" x="500" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="510" y="96" style="fill:#1F0F00">Move</text>
+        <rect class="seg" style="--i:6" x="625" y="74" width="120" height="34" rx="8" fill="#FF7A1A"/><text x="635" y="96" style="fill:#1F0F00">Outside</text>
+
+        <rect class="seg" style="--i:4" x="0" y="124" width="375" height="18" rx="6" fill="#1F9D55"/>
+        <rect class="seg" style="--i:6" x="375" y="124" width="370" height="18" rx="6" fill="#D93B45"/>
+      </g>
+    </svg>
+  </div>
+
+  <section>
+    <div class="two">
+      <h2>Two parents working from home, two kids who need a day</h2>
+      <div class="prose">
+        <p>One child is seven and needs a structured school day: maths, Czech, English, reading and writing, PE and Spanish, running from eight to two. The other is four, very active, and needs things to do that do not wreck his brother's lessons.</p>
+        <p>Both parents work from home. So the question was never just "what should the kids do". It was: how do two adults fit their own work into a morning that is built around two children?</p>
+        <p>I built DayReady live on camera as the third video of a series where I build products with AI. The goal was a working demo, not a mock-up, so I could record one clean take.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2>Plan a morning</h2>
+    <p style="margin-top:.8rem;color:var(--ink-2)">Tap a parent's cell to switch between working and with the kids. The last column tells you when nobody is with them.</p>
+    <ul class="legend">
+      <li><i style="background:var(--blue)"></i>Older child, lessons</li>
+      <li><i style="background:var(--orange)"></i>Younger child, activities</li>
+      <li><i style="background:var(--green)"></i>Parent working</li>
+      <li><i style="background:var(--red)"></i>Parent with the kids</li>
+    </ul>
+    <div class="card">
+      <div class="plan" id="plan" role="group" aria-label="Morning plan">
+        <div class="row h"><span></span><span>Older child</span><span>Younger child</span><span>Parent A</span><span>Parent B</span><span>Cover</span></div>
+      </div>
+      <div class="sumline" aria-live="polite">
+        <span><b id="wa">0</b>hours working, parent A</span>
+        <span><b id="wb">0</b>hours working, parent B</span>
+        <span id="gp"><b id="gn">0</b>uncovered hours</span>
+      </div>
+      <p class="note">A sample morning. Subjects follow the school day I built it around, and activities are placeholders.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="gapstory">
+      <h2>The gap I caught after the first build</h2>
+      <p>The first version did what the brief said: two schedules side by side. I opened it and something was missing. Two schedules answer what the children do. They do not answer who is available to watch them, and that was the real constraint.</p>
+      <p>So I asked for the missing piece: <span class="mark">blocks of time for the parents</span>, so we could mark our own working hours and see who is with the children. It became a third panel, with green for working and red for with the kids. The product stopped being a kids' timetable and became a household one.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2 style="max-width:18ch">What is in the file</h2>
+    <div class="parts">
+      <div><h3>Dual schedules</h3><p>Two synchronised columns for two children. Blue for the older child's lessons.</p></div>
+      <div><h3>Activities that fit</h3><p>Orange for the younger child, timed so the loud activities land when it hurts least.</p></div>
+      <div><h3>Parent blocks</h3><p>Working and with-the-kids time for both parents, with the overlaps visible.</p></div>
+      <div><h3>Parent sidebar</h3><p>A supply checklist and notes, so the morning is prepared the night before.</p></div>
+      <div><h3>Weekly overview</h3><p>The whole week at a glance, not only today.</p></div>
+      <div><h3>Phone-friendly, no backend</h3><p>One self-contained HTML file. It opens anywhere and needs no server.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2>From demo to something real</h2>
+    <p style="margin-top:.8rem;color:var(--ink-2)">The video that showed DayReady was my best performer, so I mapped the fastest honest route to a real product.</p>
+    <ol class="road">
+      <li><b>Define it</b><span>Pick the monetisation model, the platform, and whether users need accounts.</span></li>
+      <li><b>Rebuild it</b><span>Children's profiles as inputs, schedules generated, saved and exported, deployed on a free tier.</span></li>
+      <li><b>Find 50 users</b><span>A landing page with a waitlist, fed by the video.</span></li>
+      <li class="n"><b>Charge for it</b><span>A paywall and Stripe, around a five-dollar subscription. Target: the first hundred dollars.</span></li>
+    </ol>
+    <p class="q">The open question: should the schedules come from Claude each time, or from rules with no AI cost per use?</p>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="card status">
+      <h2>Where it stands</h2>
+      <p style="margin-top:.8rem">A working MVP built for a demo, not a launched product. It has no accounts, no saved data and no paying users. It does prove the idea holds together, and it showed me which part of the problem was the real one.</p>
+      <ul>
+        <li class="y">Single-file MVP with dual schedules and parent blocks</li>
+        <li class="y">Product spec and build prompts</li>
+        <li>Deployable version with accounts and saved plans</li>
+        <li>Waitlist and the first 50 users</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div><small>Back to the start</small><a class="next" href="../clavis/">Clavis, the tax navigator →</a></div>
+    <a href="../../#contact">Talk to me about it</a>
+  </footer>
+</div>
+
+<script>
+document.documentElement.classList.add('loaded');
+const older=['Maths (English and Czech)','Czech language','English language','Reading and writing','PE','Spanish immersion'];
+const young=['Creative play','Quiet building','Snack and story','Music and dance','Physical play','Outdoor time'];
+const hrs=[8,9,10,11,12,13];
+const state={a:['w','w','w','k','k','k'],b:['k','k','k','w','w','w']};
+const plan=document.getElementById('plan');
+const ico={w:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="M1.5 17h17"/></svg>',k:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.4"/><circle cx="14" cy="8" r="1.9"/><path d="M2.5 16c.4-3 2.2-4.6 4.5-4.6S11.100 13 11.500 16M11.500 16c.3-2 1.400-3.200 2.800-3.200 1.500 0 2.700 1.200 3.100 3.200"/></svg>'};
+const label={w:'Working',k:'With the kids'};
+const rows=hrs.map((h,i)=>{
+  const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<div class="t">${String(h).padStart(2,'0')}:00</div><div class="c k1">${older[i]}</div><div class="c k2">${young[i]}</div><button class="p" data-p="a" data-l="A" data-i="${i}" type="button"></button><button class="p" data-p="b" data-l="B" data-i="${i}" type="button"></button><div class="cov"></div>`;
+  plan.appendChild(r);return r;
+});
+function render(){
+  let wa=0,wb=0,gaps=0;
+  rows.forEach((r,i)=>{
+    ['a','b'].forEach(p=>{
+      const b=r.querySelector(`[data-p=${p}]`);const s=state[p][i];
+      b.dataset.s=s;b.innerHTML=ico[s]+label[s];
+      b.setAttribute('aria-label',`Parent ${p.toUpperCase()}, ${String(hrs[i]).padStart(2,'0')}:00: ${label[s]}. Press to switch.`);
+    });
+    const cv=r.querySelector('.cov');
+    const none=state.a[i]==='w'&&state.b[i]==='w';
+    cv.className='cov '+(none?'gap':'ok');
+    cv.textContent=none?'Nobody with them':(state.a[i]==='k'&&state.b[i]==='k'?'Both here':'Covered');
+    if(state.a[i]==='w')wa++;if(state.b[i]==='w')wb++;if(none)gaps++;
+  });
+  document.getElementById('wa').textContent=wa;document.getElementById('wb').textContent=wb;
+  document.getElementById('gn').textContent=gaps;
+  document.getElementById('gp').classList.toggle('alert',gaps>0);
+}
+plan.addEventListener('click',e=>{
+  const b=e.target.closest('button.p');if(!b)return;
+  const {p,i}=b.dataset;state[p][i]=state[p][i]==='w'?'k':'w';render();
+});
+render();
+</script>
+</body>
+</html>

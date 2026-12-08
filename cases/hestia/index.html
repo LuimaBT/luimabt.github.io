@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hestia NEIBOR: trusted help from the people nearby | Luis Báez</title>
+<meta name="description" content="Case study: Hestia NEIBOR, a neighbourhood marketplace for babysitting, pet-sitting, repairs and more, with a household spend dashboard. From wireframe to a manual-first launch plan.">
+<meta name="theme-color" content="#FFF6DC">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --cream:#FFF6DC; --cream-2:#F8E9BE; --sun:#F4B92E; --leaf:#1E5B43; --deep:#12382B; --clay:#D9674A;
+  --ink:#16251E; --ink-2:#4B5A52; --white:#FFFDF6;
+  --serif:"Young Serif",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--leaf) var(--cream)}
+body{background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--clay)}
+::selection{background:var(--leaf);color:var(--sun)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+h3{font-size:1.35rem;line-height:1.2}
+p{max-width:62ch;text-wrap:pretty}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-size:.9375rem;flex-wrap:wrap}
+.bar nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--ink-2)}
+.bar a:hover{color:var(--ink);text-decoration:underline}
+.bar a[aria-current]{color:var(--leaf);font-weight:800}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;align-items:center;padding:clamp(1.5rem,5vw,4rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(3.4rem,10vw,6rem);color:var(--leaf);line-height:.95}
+.hero h1 span{display:block;color:var(--clay)}
+.hero .sub{font:700 clamp(1.25rem,2.4vw,1.6rem)/1.25 var(--sans);margin:1.1rem 0 1rem}
+.hero p.lede{color:var(--ink-2);font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;padding:0;list-style:none}
+.chips li{background:var(--white);border:2px solid var(--leaf);border-radius:99px;padding:.25rem .85rem;font-size:.875rem;font-weight:700;color:var(--leaf)}
+.street{width:100%;height:auto;display:block}
+.street .route{fill:none;stroke:var(--deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;opacity:.8}
+.street .badge{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.loaded .street .badge{animation:pop .6s 3.3s var(--ease) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.street .win{transition:fill .3s}
+.street .house{cursor:default}
+.street .house:hover .win{fill:#FFE49A}
+
+section{padding:clamp(3rem,7vw,5rem) 0}
+.band{border-radius:28px;padding:clamp(1.5rem,5vw,3.5rem)}
+.band.sun{background:var(--sun)}
+.band.leaf{background:var(--leaf);color:var(--cream)}
+.band.leaf p{color:var(--cream);opacity:.9}
+.band.white{background:var(--white);border:2px solid var(--leaf)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.prose p+p{margin-top:1.1rem}
+
+/* spend */
+.spend{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);margin-top:2rem}
+.bk{list-style:none;padding:0;display:grid;gap:.6rem}
+.bk label{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;background:var(--white);border:2px solid var(--leaf);border-radius:16px;padding:.8rem 1rem;cursor:pointer;transition:background .2s,opacity .2s}
+.bk label:hover{background:#FFFBEA}
+.bk input{width:1.3rem;height:1.3rem;accent-color:var(--leaf)}
+.bk b{display:block;font-weight:800}
+.bk small{color:var(--ink-2)}
+.bk .p{font:800 1.15rem var(--sans);font-variant-numeric:tabular-nums}
+.bk label:has(input:not(:checked)){opacity:.5;border-style:dashed}
+.sum{background:var(--deep);color:var(--cream);border-radius:20px;padding:1.6rem}
+.sum .tot{font:400 clamp(2.6rem,6vw,3.8rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.sum small{opacity:.8;display:block}
+.cats{display:grid;gap:.9rem;margin-top:1.3rem}
+.cat{display:grid;grid-template-columns:7.5rem 1fr 3.8rem;gap:.7rem;align-items:center;font-size:.95rem}
+.cat i{display:block;height:.9rem;background:rgba(255,246,220,.18);border-radius:99px;overflow:hidden}
+.cat i u{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .5s var(--ease);text-decoration:none}
+.cat span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fee{margin-top:1.3rem;padding-top:1rem;border-top:1px solid rgba(255,246,220,.3);font-size:.95rem;display:flex;justify-content:space-between;gap:1rem}
+.note{font-size:.875rem;color:var(--ink-2);margin-top:1rem}
+.sum .note{color:var(--cream);opacity:.75}
+
+/* spec grid */
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin-top:2rem}
+.spec div{padding:1.1rem 0;border-top:2px solid var(--leaf)}
+.spec h3{margin-bottom:.35rem}
+.spec p{font-size:.975rem;color:var(--ink-2)}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.plan>div{background:var(--cream);color:var(--ink);border-radius:20px;padding:1.5rem}
+.plan>div:nth-child(2){background:var(--cream-2)}
+.plan>div:nth-child(3){background:var(--sun)}
+.plan b{display:block;font:400 1.6rem/1.1 var(--serif);margin:.2rem 0 .6rem}
+.plan .wk{font-weight:800;font-size:.85rem;color:var(--leaf)}
+.plan ul{padding-left:1.1rem;display:grid;gap:.35rem;font-size:.95rem;color:var(--ink-2)}
+.goal{margin-top:1.5rem;font:400 clamp(1.4rem,3vw,2rem)/1.2 var(--serif);max-width:30ch}
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.8rem}
+.dec div{border-top:3px solid var(--leaf);padding-top:.8rem}
+.dec small{display:block;color:var(--ink-2);font-weight:700}
+.dec b{font:400 1.5rem/1.15 var(--serif);display:block;margin-top:.2rem}
+
+.status ul{list-style:none;padding:0;display:grid;gap:.6rem;margin-top:1.2rem}
+.status li{display:flex;gap:.7rem;align-items:baseline}
+.status li::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--deep);transform:translateY(.1em)}
+.status li.y::before{background:var(--deep)}
+footer{padding:2.5rem 0 4rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:end}
+footer a.next{font:400 clamp(1.5rem,3vw,2.1rem)/1.1 var(--serif);text-decoration:none;color:var(--leaf)}
+footer a.next:hover{color:var(--clay)}
+footer small{display:block;color:var(--ink-2);margin-bottom:.3rem}
+@media (max-width:860px){
+  .hero,.two,.spend,.spec,.plan{grid-template-columns:1fr}
+  .dec{grid-template-columns:1fr 1fr}
+  .cat{grid-template-columns:6rem 1fr 3.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .street .badge{transform:scale(1)!important;animation:none!important}
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a href="../../">← Luis Báez</a>
+    <nav aria-label="Case studies">
+      <a href="../clavis/">Clavis</a>
+      <a href="../bloqo/">Bloqo</a>
+      <a href="../content-pipeline/">Content pipeline</a>
+      <a href="../hestia/" aria-current="page">Hestia NEIBOR</a>
+      <a href="../dayready/">DayReady</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Hestia <span>NEIBOR</span></h1>
+      <p class="sub">Trusted help from the people nearby.</p>
+      <p class="lede">A neighbourhood marketplace for babysitting, pet-sitting, plant-sitting, home repairs and custom jobs, with the one thing most booking apps skip: a clear picture of what your household spends.</p>
+      <ul class="chips"><li>Concept and spec</li><li>Two-sided marketplace</li><li>Valencia first</li></ul>
+    </div>
+    <div>
+      <svg class="street" id="street" viewBox="0 0 520 300" role="img" aria-label="A row of houses on a street, with a helper walking from one door to another and a confirmed-booking badge appearing">
+        <rect x="0" y="252" width="520" height="8" rx="4" fill="#12382B"/>
+        <g class="house"><polygon points="20,150 80,100 140,150" fill="#12382B"/><rect x="30" y="150" width="100" height="102" fill="#1E5B43"/><rect class="win" x="44" y="168" width="26" height="26" rx="4" fill="#F4B92E"/><rect class="win" x="90" y="168" width="26" height="26" rx="4" fill="#F4B92E"/><path d="M66 252v-30a14 14 0 0 1 28 0v30z" fill="#FFF6DC"/></g>
+        <g class="house"><polygon points="150,120 210,60 270,120" fill="#D9674A"/><rect x="160" y="120" width="100" height="132" fill="#F4B92E"/><rect class="win" x="174" y="138" width="26" height="26" rx="4" fill="#FFFDF6"/><rect class="win" x="220" y="138" width="26" height="26" rx="4" fill="#FFFDF6"/><rect class="win" x="174" y="180" width="26" height="26" rx="4" fill="#FFFDF6"/><path d="M214 252v-30a14 14 0 0 1 28 0v30z" fill="#12382B"/></g>
+        <g class="house"><polygon points="280,160 335,114 390,160" fill="#12382B"/><rect x="290" y="160" width="90" height="92" fill="#D9674A"/><rect class="win" x="304" y="176" width="26" height="26" rx="4" fill="#F4B92E"/><path d="M344 252v-31a13 13 0 0 1 26 0v31z" fill="#FFF6DC"/></g>
+        <g class="house"><polygon points="395,130 455,76 515,130" fill="#1E5B43"/><rect x="405" y="130" width="100" height="122" fill="#F8E9BE" stroke="#12382B" stroke-width="2"/><rect class="win" x="419" y="148" width="26" height="26" rx="4" fill="#F4B92E"/><rect class="win" x="465" y="148" width="26" height="26" rx="4" fill="#F4B92E"/><path d="M441 252v-30a14 14 0 0 1 28 0v30z" fill="#D9674A"/></g>
+        <path class="route" id="route" d="M228 262 Q340 296 455 262"/>
+        <circle id="walker" r="9" fill="#12382B" stroke="#FFF6DC" stroke-width="3" cx="228" cy="262">
+          <animateMotion id="am" dur="2.6s" begin="0.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" path="M0 0 Q112 34 227 0"/>
+        </circle>
+        <g class="badge"><circle cx="455" cy="40" r="20" fill="#F4B92E" stroke="#12382B" stroke-width="3"/><path d="M446 40l7 7 12-14" fill="none" stroke="#12382B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="two">
+      <h2>Finding a plumber or a babysitter in a new city is a nightmare</h2>
+      <div class="prose">
+        <p>When you move somewhere new, you lose the network that answers those questions: who watches the kids on a Friday, who feeds the cat, who fixes the tap. Asking in group chats works, until it does not.</p>
+        <p>Hestia NEIBOR puts both sides of that question in one place. Households ask for help. Community members offer it. Trust comes first, so verification and reviews sit at the centre, not in a settings page.</p>
+        <p>The differentiator is on the household side: every booking feeds a dashboard that shows where the money goes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="band sun">
+      <h2>Where the month's money went</h2>
+      <p style="margin-top:.8rem">The spend dashboard is the part nobody else builds. Untick a booking to see the totals follow.</p>
+      <div class="spend">
+        <ul class="bk" id="bk"></ul>
+        <div class="sum" aria-live="polite">
+          <small>This month, household total</small>
+          <div class="tot" id="tot"></div>
+          <div class="cats" id="cats"></div>
+          <div class="fee"><span>Hestia's cut at 12%</span><b id="fee"></b></div>
+          <p class="note">Sample bookings and prices, for illustration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2 style="max-width:20ch">What the wireframe became</h2>
+    <p style="margin-top:1rem;color:var(--ink-2)">I started from a wireframe and optimised it against current standards, then turned it into a spec an AI builder could work from. Eight areas changed.</p>
+    <div class="spec">
+      <div><h3>Trust and safety</h3><p>Verification badges, background-check status, insurance and certification, emergency contacts.</p></div>
+      <div><h3>Search and discovery</h3><p>Filters for price, distance, availability and rating. Map view, quick categories, saved searches.</p></div>
+      <div><h3>Booking</h3><p>Instant or request-to-book, a live availability calendar, recurring bookings and bundles.</p></div>
+      <div><h3>Communication</h3><p>In-app calls, reminders, message templates and translation for mixed-language neighbourhoods.</p></div>
+      <div><h3>Payments</h3><p>Escrow, split payments, tipping and a transparent price breakdown.</p></div>
+      <div><h3>Reviews</h3><p>Only after a completed service, with provider replies, photos and skill badges.</p></div>
+      <div><h3>Provider tools</h3><p>An earnings dashboard, service analytics, a portfolio and weekly availability templates.</p></div>
+      <div><h3>Modern interaction</h3><p>Bottom sheets, swipe gestures, progressive disclosure, dark mode and accessibility support.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="band leaf">
+      <h2>You are the platform, until you are not</h2>
+      <p style="margin-top:.8rem">A spec like that is a reason not to build yet. The launch plan runs the marketplace by hand first and writes code only after strangers have paid.</p>
+      <div class="plan">
+        <div><span class="wk">Weeks 1 to 2</span><b>Validate without building</b>
+          <ul><li>Four service categories at most</li><li>One city, Valencia</li><li>Recruit 5 to 10 providers by hand</li><li>A one-page landing page with a waitlist</li><li>Match the first bookings over WhatsApp</li></ul></div>
+        <div><span class="wk">Weeks 3 to 5</span><b>No-code MVP</b>
+          <ul><li>Glide, Softr or Bubble</li><li>Listing, profile, request, confirmation</li><li>Stripe from day one</li><li>The spend dashboard</li><li>Skip ratings, ID checks, maps</li></ul></div>
+        <div><span class="wk">Weeks 6 to 8</span><b>Invite-only soft launch</b>
+          <ul><li>A small, controlled group</li><li>Watch where bookings stall</li><li>Add trust features in order of pain</li></ul></div>
+      </div>
+      <p class="goal">Ten completed bookings before a line of production code.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2>The calls I made</h2>
+    <div class="dec">
+      <div><small>First market</small><b>Valencia</b></div>
+      <div><small>First service</small><b>Babysitting</b></div>
+      <div><small>Revenue</small><b>12% platform fee</b></div>
+      <div><small>First build</small><b>No-code</b></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="band white status">
+      <h2>Where it stands</h2>
+      <p style="margin-top:.8rem">A concept with a full spec and a launch plan. It started as an idea I described as "Uber for home services" and got built into a wireframe, an optimised spec, an AI-builder prompt and this roadmap. No provider has been recruited and no booking has happened yet.</p>
+      <ul>
+        <li class="y">Wireframe and optimised spec</li>
+        <li class="y">AI-builder prompt</li>
+        <li class="y">Soft-launch roadmap</li>
+        <li>First five providers recruited</li>
+        <li>Ten completed bookings</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div><small>Next case</small><a class="next" href="../dayready/">DayReady, two kids and one plan →</a></div>
+    <a href="../../#contact">Talk to me about it</a>
+  </footer>
+</div>
+
+<script>
+document.documentElement.classList.add('loaded');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const w=document.getElementById('walker');w.setAttribute('cx',455);w.setAttribute('cy',262);
+  const a=document.getElementById('am');a&&a.remove();
+}
+const data=[
+  ['Babysitting','Friday evening, 4 hours',48],
+  ['Pet care','Dog walks, five days',50],
+  ['Plant care','One week away',20],
+  ['Repairs','Dripping tap',65],
+  ['Babysitting','Saturday afternoon',36],
+  ['Cleaning','Two-hour deep clean',60]
+];
+const eur=new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const eur2=new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:2});
+const bk=document.getElementById('bk');
+data.forEach(([c,d,p],i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<label><input type="checkbox" checked data-i="${i}"><span><b>${c}</b><small>${d}</small></span><span class="p">${eur.format(p)}</span></label>`;
+  bk.appendChild(li);
+});
+const cats=['Babysitting','Pet care','Plant care','Repairs','Cleaning'];
+const catsEl=document.getElementById('cats');
+cats.forEach(c=>{const d=document.createElement('div');d.className='cat';d.dataset.c=c;d.innerHTML=`<span>${c}</span><i><u style="width:0"></u></i><span></span>`;catsEl.appendChild(d)});
+function upd(){
+  const on=[...bk.querySelectorAll('input')].map(x=>x.checked);
+  let tot=0;const by={};
+  data.forEach(([c,,p],i)=>{if(on[i]){tot+=p;by[c]=(by[c]||0)+p}});
+  document.getElementById('tot').textContent=eur.format(tot);
+  document.getElementById('fee').textContent=eur2.format(tot*.12);
+  const max=Math.max(1,...Object.values(by));
+  catsEl.querySelectorAll('.cat').forEach(d=>{const v=by[d.dataset.c]||0;d.querySelector('u').style.width=(v/max*100)+'%';d.lastElementChild.textContent=v?eur.format(v):'0'});
+}
+bk.addEventListener('change',upd);upd();
+</script>
+</body>
+</html>

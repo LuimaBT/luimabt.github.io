@@ -19,7 +19,9 @@ Upload everything except `Dockerfile`, `nginx.conf`, `Caddyfile`, `docker-compos
 
 ## Edit it
 - Copy and structure: `index.html`
-- Colours, type, layout: `assets/css/styles.css` (tokens at the top, in `:root`)
+- English page (run sheet): `assets/css/run.css` for colours, type and layout (tokens at the top, in `:root`), `assets/js/run.js` for behaviour. The content lives in `i18n/build_index_en.py`; run it from the repo root (`python3 i18n/build_index_en.py`) to regenerate `index.html`.
+- Spanish page (`es/`) still uses the old `assets/css/styles.css` and `assets/js/main.js` and needs re-translating to match the new English copy.
+- Personal photo: save it as `assets/img/luis.webp` (about 600x750) and it appears on the page.
 - Images: `assets/img/` (WebP). Keep the `width` and `height` attributes in step when you swap one.
 - Open Graph preview image: `assets/img/og.jpg` (1200×630). Add your domain to the `og:image` URL once it is live.
 

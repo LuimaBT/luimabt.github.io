@@ -28,3 +28,6 @@ Upload everything except `Dockerfile`, `nginx.conf`, `Caddyfile`, `docker-compos
 ## Notes
 - Site and country counts in the scale section come from a mid-programme status report, not final totals.
 - Dates are left out on purpose.
+
+## Spanish page
+`es/index.html` is generated from the English page. After running `python3 i18n/build_index_en.py`, run `python3 i18n/build_es.py`. Spanish copy lives in `i18n/es_run.json` (and the older `i18n/es.json`). Product mockup UI stays in English on purpose.

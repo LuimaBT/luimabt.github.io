@@ -161,7 +161,20 @@ va = row('C3', 'video', 'Sports video analysis',
          ('Status', 'Basketball first. Five screens designed so far; player view and live session mode are next.')]),
   '<p>The scout’s real job is finding the same pattern across forty possessions. The tool does the finding; the staff decide what it means.</p>', below=mock('va'))
 
-adi = row('D1', 'adidas', 'adidas Football 3.0 roll-out',
+pg = row('D1', 'pg-oralb', 'P&amp;G Oral-B retail programme',
+  'A €3.5M+ programme across 12 European markets, from the first concept to 5,000+ points of sale.',
+  'Project and account lead', 'done', 'Delivered',
+  facts([('Client', 'P&amp;G, Oral-B, through the agency Tag, 2022 to 2024.'),
+         ('Scale', '€3.5M+, 12 European markets, 5,000+ points of sale.'),
+         ('My part', 'I owned the client relationship and the production: concept, vendors, logistics, budget and quality.'),
+         ('The challenge', 'Every market preferred its own, non-standardised system, and each had its own approval chain.'),
+         ('Result', 'The client’s savings request was met and the agency’s margins improved.')])
+  + '<span class="hand" style="font-size:28px;display:inline-block;transform:rotate(-2deg);margin-top:8px">one system. twelve markets.</span>',
+  '<h4>What I ran</h4>' + checks(['Retail activation concepts that adapt to each store format and market', 'One standard system in place of a different one per market', 'A production vendor network across Europe: POS materials, displays, multi-material fabrication', 'Logistics and distribution to 5,000+ locations in 12 markets', 'Quality control, so brand standards held in every kind of store', 'The full P&amp;L: budget planning, cost control and reporting'])
+  + strip(('pg-fsdu', 'Oral-B floor display unit render, front, three-quarter and side views', 'The floor display unit, in three sizes. Render.'), ('pg-brush', 'Oral-B giant toothbrush display render, front, three-quarter and side views', 'The 1.9 m giant brush: steel body, magnetic graphics. Render.'))
+  + '<p class="fine">Renders from the programme deck. Sites were pharmacy and specialty retail.</p>')
+
+adi = row('D2', 'adidas', 'adidas Football 3.0 roll-out',
   '128 sites in 18 countries, from concept to installation.',
   'Project and programme lead', 'done', 'Delivered',
   facts([('Scale', '128 sites across 18 countries. These counts come from a mid-programme status report, not final totals.'),
@@ -175,7 +188,7 @@ adi = row('D1', 'adidas', 'adidas Football 3.0 roll-out',
   '<li><div><b>Roll-out</b><span>Shipping plans, status reporting and a tracking system that kept 128 sites on one timeline.</span></div></li>'
   '<li><div><b>Installation</b><span>Site surveys, method statements and a photo record of every store.</span></div></li></ol>')
 
-fl = row('D2', 'footlocker', 'adidas at Foot Locker Europe',
+fl = row('D3', 'footlocker', 'adidas at Foot Locker Europe',
   'The men’s footwear wall, rolled out to 30+ stores in 9 markets, with the screens kept live from one remote system.',
   'Account and project lead', 'done', 'Delivered',
   facts([('Client', 'adidas Football, in Foot Locker stores across 9 European markets.'),
@@ -188,7 +201,7 @@ fl = row('D2', 'footlocker', 'adidas at Foot Locker Europe',
   + strip(('fl-bluewater', 'Installer at the Bluewater Foot Locker wall', 'Bluewater, 15 March 2017'), ('fl-render', 'Render of the adidas footwear wall with a content screen', 'The 3D render before build'))
   + '<p class="fine">Installation photos are from client install reports. Wave and store counts are from the March and June 2017 roll-out overviews.</p>')
 
-ol = row('D3', 'ol', 'OL Megastore, Lyon',
+ol = row('D4', 'ol', 'OL Megastore, Lyon',
   'A stadium megastore, delivered end to end. Under ten weeks from first render to the full store.',
   'Project lead', 'done', 'Installed',
   '<p>The Olympique Lyonnais stadium store, built under adidas Football 3.0. Order #0288.</p>'
@@ -213,13 +226,13 @@ italy = small('D7', 'italy', 'Italy: nine store orders', 'Nine store orders from
 cph = small('D8', 'copenhagen', 'Copenhagen showroom', 'A showroom installed in four days. Order #0027.', 'done', 'Installed', 'adidas Football showroom, second floor, Copenhagen.', 'Floor plan options, an added FTW bay, and strict noise windows for drilling.', 'Brief to floor plan to quotation, then a written installation plan: two trucks, three fitters, one supervisor.', 'Installed and photographed on site.', strip(('copenhagen', 'Copenhagen showroom'), ('copenhagen-2', 'Copenhagen showroom detail')))
 sp = small('D9', 'shoepalace', 'Shoe Palace, Los Angeles', 'A bespoke store in a new market.', 'done', 'Installed', 'adidas shop-in-shops for Shoe Palace, Melrose and Hollywood. A bespoke concept, not the Football system.', 'Bespoke fixtures, US production and a lit facade, all signed off by layout round.', 'Concept rounds, bespoke fixture details, drawings, a quotation of 30+ items, then the on-site completion record.', 'Installed and documented.', strip(('melrose', 'Shoe Palace Melrose'), ('melrose-2', 'Shoe Palace detail'), ('melrose-3', 'Shoe Palace detail')))
 
-van = row('D10', 'van', 'adidas Snowboarding “Man in the Van”',
+van = row('D11', 'van', 'adidas Snowboarding “Man in the Van”',
   'A showroom on four wheels.', 'Project lead', 'done', 'Built',
   '<p>A vehicle that turns into a living room, a showroom and a wax station. A one-off build, from concept to a working truck, under a 3.5 tonne limit.</p>'
   + facts([('Scope', 'Concept, renders, site survey, branding options, flooring, seating, rails and steps, back door and vitrine drawings, invoicing.')]),
   strip(('van-render', 'Van concept render'), ('van-site', 'Van on site')) + strip(('van-interior', 'Van interior'), ('van-vitrine', 'Van vitrine drawing')))
 
-fd = row('D11', 'foundation', 'Foundation, Apple TV+',
+fd = row('D12', 'foundation', 'Foundation, Apple TV+',
   'Two hero vehicles: Flitter and Jet Down. Built in Czechia, for screen.', 'Project lead', 'done', 'Delivered',
   '<p>Full-scale practical vehicles built for <i>Foundation</i> through FLUŌ, the studio I co-founded in Prague. Steel chassis, aluminium and composite bodywork, rolling rigs for live-action plates, delivered stage- and location-ready.</p>'
   + '<p>I led the project: the production team, the timeline and the client relationship, with Pavel Polok as senior production manager.</p>'
@@ -227,7 +240,7 @@ fd = row('D11', 'foundation', 'Foundation, Apple TV+',
   + '<p class="fine">FLUŌ was contracted for production design and creative build support. Foundation, its characters and vehicles, and all related rights belong to Apple. Images are behind-the-scenes photos from the build. No ownership, licensing or endorsement is implied.</p>',
   strip(('fd-flitter-stage', 'Flitter on the soundstage', 'Flitter on the soundstage'), ('fd-flitter-hangar', 'Flitter, raw metal finish', 'Raw metal finish')) + strip(('fd-jetdown-location', 'Jet Down on location', 'Jet Down on location'), ('fd-jetdown-plug', 'Jet Down body plug', 'Body plug')))
 
-mk = row('D12', 'markets', 'The same method, in every market',
+mk = row('D13', 'markets', 'The same method, in every market',
   'Ten regions, one way of running a roll-out.', 'Project lead', 'done', 'Delivered',
   facts([('UK', 'Fulham stadium store, Fulham Putney club shop'), ('France', 'OL Downtown boutique, Toulon, Lille, Orgeval, seven Intersport orders'), ('Spain', 'Valencia FC Megastore, Soloporteros, Benitosport, Base Bacete'), ('DACH, NL, TR', 'Karstadt Bremen, Jelmoli Zurich, Sport 2000 Rotterdam, Beyoğlu'), ('China', 'Guangzhou Tianhe City, the first China football store')]),
   facts([('JD FTW', '17 stores in 8 Western European countries'), ('USA', 'Shoe Palace Melrose and Hollywood, Modell’s floor planning, Queens, NYC'), ('Nordics', 'Copenhagen showroom, Torshov Sport Oslo'), ('Germany, Austria', 'Runners Point: Cologne, Munich, Nuremberg, Berlin, Vienna'), ('Programmes', 'Boost storytelling, Reebok FitHub, Harrods Kids, Liverpool Mexico City')]))
@@ -235,19 +248,28 @@ mk = row('D12', 'markets', 'The same method, in every market',
 def sk(rid, slug, title, sub, stat, lab, left, imgs):
     return row(rid, slug, title, sub, 'Senior account and project lead', stat, lab, left, imgs)
 
-tdf = sk('E1', 'tdf', 'ŠKODA: Tour de France', '“To the greatest family of all: cyclists.”', 'done', 'Delivered',
+rk = row('E1', 'rakuten', 'Rakuten x FC Barcelona: the farewell',
+  'A fan-engaged farewell for Rakuten as shirt sponsor of FC Barcelona, with a player creative asset.',
+  'Project lead, via The Connect', 'done', 'Delivered',
+  facts([('Client', 'Rakuten, shirt sponsor of FC Barcelona.'),
+         ('What shipped', 'A digital farewell that brought fans into the moment, and a creative asset built around the players.'),
+         ('My part', 'I ran it end to end, from defining the creative to production and delivery.'),
+         ('Result', 'Delivered and launched, with engagement 15% above comparable projects.')])
+  + '<span class="hand" style="font-size:28px;display:inline-block;transform:rotate(-2deg);margin-top:8px">end to end. brief to launch.</span>',
+  '<h4>What I ran</h4>' + checks(['The creative, defined with the client and the club', 'Production of the fan-facing farewell and the player asset', 'Delivery and launch', 'The comparison against similar projects that showed the 15% lift']))
+tdf = sk('E2', 'tdf', 'ŠKODA: Tour de France', '“To the greatest family of all: cyclists.”', 'done', 'Delivered',
   facts([('Context', 'ŠKODA as supporting promoter of cycling, promoting the new Kamiq.'), ('Challenge', 'Reach home viewers and core cyclists, and lead both to one website.'), ('What I did', 'Ran the weekly status meetings and kept every asset on one delivery plan.'), ('Result', 'A 113-page masterdeck covering film, key visual, web and social.'), ('Output', 'Hero film in 45/30/20/15s, A3 and A4 key visuals, Facebook and Instagram carousels, in EN, FR and DE.')]),
   strip(('tdf-cover', 'Tour de France masterdeck cover'), ('tdf-film', 'Tour de France film frames'), ('tdf-keyvisual', 'Tour de France key visual')))
-iaa = sk('E2', 'iaa', 'ŠKODA: IAA Frankfurt', 'A teaser that arrived with its plan.', 'done', 'Pitched',
+iaa = sk('E3', 'iaa', 'ŠKODA: IAA Frankfurt', 'A teaser that arrived with its plan.', 'done', 'Pitched',
   facts([('What I did', 'Five concept ideas, then the production timeline, budget and campaign architecture the client asked for.'), ('Result', 'The client liked the idea: háček stickers on every “S” in Frankfurt.')]),
   strip(('iaa-plan', 'IAA Frankfurt teaser plan')))
-emo = sk('E3', 'emobility', 'ŠKODA: eMobility', 'Quick wins now, a platform decision next.', 'done', 'Delivered',
+emo = sk('E4', 'emobility', 'ŠKODA: eMobility', 'Quick wins now, a platform decision next.', 'done', 'Delivered',
   facts([('What I did', 'Quick wins, a competitor analysis, a content structure and a two-route plan: K2NG platform or another CMS.'), ('Result', 'A higher banner, a gallery link and new intro copy.')]),
   strip(('emobility', 'eMobility content structure')))
-iihf = sk('E4', 'iihf', 'ŠKODA: IIHF World Championship', 'A weekly rhythm that held.', 'done', 'Delivered',
+iihf = sk('E5', 'iihf', 'ŠKODA: IIHF World Championship', 'A weekly rhythm that held.', 'done', 'Delivered',
   facts([('Challenge', 'One set of films, key visuals and stories, reused by many markets, with a lead agency, a media agency and markets involved.'), ('What I did', 'Weekly minutes with owners and dates, a content plan for Facebook, Instagram and YouTube, and an asset list.'), ('Result', 'Assets delivered as open files, so markets changed copy themselves.')]),
   '<p>Sport partnership, ŠKODA Auto. The work was the rhythm: every meeting ended in writing, every asset had an owner.</p>')
-el = row('E5', 'euroleague', 'EuroLeague: urban culture with a basketball soul',
+el = row('E6', 'euroleague', 'EuroLeague: urban culture with a basketball soul',
   'A strategy to grow EuroLeague basketball as a lifestyle brand. Proposed by Optimist.',
   'Strategy', 'concept', 'Concept only',
   '<p class="fine" style="color:var(--pencil);font-weight:700">Concept only. This is the thinking and the proposal, not a delivered programme.</p>'
@@ -271,6 +293,9 @@ HEAD = '''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FDFCF7">
 <link rel="canonical" href="https://luimabt.github.io/">
+<link rel="alternate" hreflang="en" href="https://luimabt.github.io/">
+<link rel="alternate" hreflang="es" href="https://luimabt.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://luimabt.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -289,6 +314,7 @@ HEAD = '''<!DOCTYPE html>
     <li><a class="t-g" href="#campaigns">Campaigns</a></li>
     <li><a class="t-o" href="#contact">Contact</a></li>
   </ul></nav>
+  <a class="lang" href="es/" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
   <div class="clock" aria-label="Local time in Valencia"><i aria-hidden="true"></i><span>Valencia <b data-clock>--:--</b></span></div>
 </div></header>
 <main id="top">
@@ -326,8 +352,8 @@ HERO = '''
 NOW = sheet('s-w', 'now', 'White', 'Now', 1, 'In the shop right now.', 'Rows open into the case. Start with the first one.', gen)
 BRANDS = sheet('s-b', 'brands', 'Blue', 'Creative direction', 2, 'Brands I direct.', 'Creative director and designer, end to end: from the mark to the label to the shelf and the feed.', xe + vl)
 PRODUCTS = sheet('s-p', 'products', 'Pink', 'AI products', 3, 'Products, with AI doing the heavy lifting.', 'Three products at different stages. I bring scope, a plan, a team and a date: the part that gets AI work from demo to something people use.', eva + hb + va)
-DELIVERY = sheet('s-y', 'delivery', 'Yellow', 'Programme delivery', 4, 'Where the method was proved.', 'Retail programmes and one-off builds across ten regions. One tracker, one revision log, one site record.', adi + fl + ol + madrid + berlin + futb + italy + cph + sp + van + fd + mk)
-CAMPAIGNS = sheet('s-g', 'campaigns', 'Green', 'Campaigns', 5, 'Campaigns that ship, in every market.', 'Senior Account and Project Lead at Optimist on automotive, sport and lifestyle campaigns: films, key visuals, social and web.', tdf + iaa + emo + iihf + el)
+DELIVERY = sheet('s-y', 'delivery', 'Yellow', 'Programme delivery', 4, 'Where the method was proved.', 'Retail programmes and one-off builds across ten regions. One tracker, one revision log, one site record.', pg + adi + fl + ol + madrid + berlin + futb + italy + cph + sp + van + fd + mk)
+CAMPAIGNS = sheet('s-g', 'campaigns', 'Green', 'Campaigns', 5, 'Campaigns that ship, in every market.', 'Senior Account and Project Lead at Optimist on automotive, sport and lifestyle campaigns: films, key visuals, social and web.', rk + tdf + iaa + emo + iihf + el)
 
 LAST = '''
 <section class="sheet s-o" id="contact" aria-labelledby="h-method">

@@ -360,3 +360,5 @@ html:not(.js) .panel{grid-template-rows:1fr;visibility:visible}
 .contact{position:relative}
 .polaroid.c-pol{right:0;top:0;transform:rotate(-3.5deg);width:clamp(130px,16vw,200px)}
 @media(max-width:900px){.polaroid.c-pol{position:relative;right:auto;top:auto;margin:0 0 28px;transform:rotate(-3deg);width:150px}}
+
+.bar .lang{align-self:center;line-height:1.2;font:600 14px/1.2 var(--body);border:2px solid var(--ink);padding:3px 9px;border-radius:4px;color:var(--ink);text-decoration:none;margin-left:12px;flex:none}.bar .lang:hover,.bar .lang:focus-visible{background:var(--ink);color:var(--white)}

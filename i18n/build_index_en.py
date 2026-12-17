@@ -256,7 +256,9 @@ rk = row('E1', 'rakuten', 'Rakuten x FC Barcelona: the farewell',
          ('My part', 'I ran it end to end, from defining the creative to production and delivery.'),
          ('Result', 'Delivered and launched, with engagement 15% above comparable projects.')])
   + '<span class="hand" style="font-size:28px;display:inline-block;transform:rotate(-2deg);margin-top:8px">end to end. brief to launch.</span>',
-  '<h4>What I ran</h4>' + checks(['The creative, defined with the client and the club', 'Production of the fan-facing farewell and the player asset', 'Delivery and launch', 'The comparison against similar projects that showed the 15% lift']))
+  '<h4>What I ran</h4>' + checks(['The creative, defined with the client and the club', 'Production of the fan-facing farewell and the player asset', 'Delivery and launch', 'The comparison against similar projects that showed the 15% lift'])
+  + strip(('rk-players', 'Barcelona players in Rakuten shirts, still from the farewell film'), ('rk-dani', 'Player checking Rakuten on his phone between takes, still from the farewell film'), ('rk-set', 'Player on set talking to the crew, still from the farewell film'))
+  + '<p class="fine">Stills from the 36-second farewell film.</p>')
 tdf = sk('E2', 'tdf', 'ŠKODA: Tour de France', '“To the greatest family of all: cyclists.”', 'done', 'Delivered',
   facts([('Context', 'ŠKODA as supporting promoter of cycling, promoting the new Kamiq.'), ('Challenge', 'Reach home viewers and core cyclists, and lead both to one website.'), ('What I did', 'Ran the weekly status meetings and kept every asset on one delivery plan.'), ('Result', 'A 113-page masterdeck covering film, key visual, web and social.'), ('Output', 'Hero film in 45/30/20/15s, A3 and A4 key visuals, Facebook and Instagram carousels, in EN, FR and DE.')]),
   strip(('tdf-cover', 'Tour de France masterdeck cover'), ('tdf-film', 'Tour de France film frames'), ('tdf-keyvisual', 'Tour de France key visual')))

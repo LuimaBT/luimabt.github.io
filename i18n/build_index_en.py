@@ -168,7 +168,7 @@ pg = row('D1', 'pg-oralb', 'P&amp;G Oral-B retail programme',
          ('Scale', '€3.5M+, 12 European markets, 5,000+ points of sale.'),
          ('My part', 'I owned the client relationship and the production: concept, vendors, logistics, budget and quality.'),
          ('The challenge', 'Every market preferred its own, non-standardised system, and each had its own approval chain.'),
-         ('Result', 'The client’s savings request was met and the agency’s margins improved.')])
+         ('Result', 'Eight or more systems reduced to five, 6,000+ units delivered, 4% saved against the prior year’s client budget, and the agency’s margin doubled.')])
   + '<span class="hand" style="font-size:28px;display:inline-block;transform:rotate(-2deg);margin-top:8px">one system. twelve markets.</span>',
   '<h4>What I ran</h4>' + checks(['Retail activation concepts that adapt to each store format and market', 'One standard system in place of a different one per market', 'A production vendor network across Europe: POS materials, displays, multi-material fabrication', 'Logistics and distribution to 5,000+ locations in 12 markets', 'Quality control, so brand standards held in every kind of store', 'The full P&amp;L: budget planning, cost control and reporting'])
   + strip(('pg-fsdu', 'Oral-B floor display unit render, front, three-quarter and side views', 'The floor display unit, in three sizes. Render.'), ('pg-brush', 'Oral-B giant toothbrush display render, front, three-quarter and side views', 'The 1.9 m giant brush: steel body, magnetic graphics. Render.'))

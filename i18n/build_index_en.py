@@ -111,7 +111,8 @@ xe = row('B1', 'xe', 'Xé Foods',
   + '<div class="swatches" role="img" aria-label="Xé palette: navy, sky, gold, red, rust, cream"><span style="background:#1B2668;color:#fff">Navy<small>#1B2668</small></span><span style="background:#669BBB">Sky<small>#669BBB</small></span><span style="background:#CE893B">Gold<small>#CE893B</small></span><span style="background:#912A23;color:#fff">Red<small>#912A23</small></span><span style="background:#963417;color:#fff">Rust<small>#963417</small></span><span style="background:#FEF0D5">Cream<small>#FEF0D5</small></span></div>'
   + '<p>One label, one variable. The ribbon carries the flavour. Everything else is locked.</p>'
   + strip(('xe-frijoles', 'Frijoles con queso pack', 'Frijoles con queso'), ('xe-chicharron', 'Chicharrón con queso pack', 'Chicharrón con queso'), ('xe-queso', 'Queso pack', 'Queso'), ('xe-revuelta', 'Revuelta pack', 'Revuelta'))
-  + strip(('xe-flyer', 'Retail flyer with colour-coded flavour keys', 'Retail flyer, flavour keys, packs in context.'), ('xe-tray', 'Countertop display for Xé Sweets', 'Countertop display with its dieline and patterned tile exterior.')))
+  + strip(('xe-flyer', 'Retail flyer with colour-coded flavour keys', 'Retail flyer, flavour keys, packs in context.'), ('xe-tray', 'Countertop display for Xé Sweets', 'Countertop display with its dieline and patterned tile exterior.'))
+  + strip(('xe-sweets-wall', 'Twelve Xé Sweets bags hanging on a pegboard wall, each with the Xé header card', 'Xé Sweets on a hook wall. Concept render.'), ('xe-freezer', 'Xé pupusa packs stacked on the shelves of a store freezer', 'Xé pupusas in a store freezer. Photo.')))
 
 vl = row('B2', 'vidalencia', 'La Vidalencia',
   'A Valencia channel, rebuilt from the mark up. Approved at the team pitch.',

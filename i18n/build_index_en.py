@@ -175,7 +175,20 @@ adi = row('D1', 'adidas', 'adidas Football 3.0 roll-out',
   '<li><div><b>Roll-out</b><span>Shipping plans, status reporting and a tracking system that kept 128 sites on one timeline.</span></div></li>'
   '<li><div><b>Installation</b><span>Site surveys, method statements and a photo record of every store.</span></div></li></ol>')
 
-ol = row('D2', 'ol', 'OL Megastore, Lyon',
+fl = row('D2', 'footlocker', 'adidas at Foot Locker Europe',
+  'The men’s footwear wall, rolled out to 30+ stores in 9 markets, with the screens kept live from one remote system.',
+  'Account and project lead', 'done', 'Delivered',
+  facts([('Client', 'adidas Football, in Foot Locker stores across 9 European markets.'),
+         ('Scale', '10 stores in 2016, 16 more in Q1 2017, and 5 Runners Point stores: 31 in all. A digital upgrade for Milan, Paris and London came next.'),
+         ('Each store', 'A wall of 8 to 10 bays, 2.5 or 3 m high, with graphic shelves and a content screen. Power and wifi availability tracked per store.'),
+         ('My part', 'I ran the account: roll-out plans, supplier and installer coordination, and the reporting back to adidas.')])
+  + '<h4>What I ran</h4>' + checks(['A roll-out tracker per wave, store by store', 'One install report per store, in the same format every time', 'Remote content management for the screens, with an incident and support process', 'Graphics tracking for franchise stores', 'Photo shoots across the stores', 'Foot Locker checklists, so every installer worked to the same list'])
+  + '<span class="hand" style="font-size:28px;display:inline-block;transform:rotate(-2deg);margin-top:8px">one report per store. every store.</span>',
+  strip(('fl-wall-install', 'Installed adidas footwear wall at Foot Locker Milan, with a content screen', 'Milan, after the digital upgrade'), ('fl-wall-install-2', 'Installed adidas footwear wall at Foot Locker with screens', 'Content screens in the wall'))
+  + strip(('fl-bluewater', 'Installer at the Bluewater Foot Locker wall', 'Bluewater, 15 March 2017'), ('fl-render', 'Render of the adidas footwear wall with a content screen', 'The 3D render before build'))
+  + '<p class="fine">Installation photos are from client install reports. Wave and store counts are from the March and June 2017 roll-out overviews.</p>')
+
+ol = row('D3', 'ol', 'OL Megastore, Lyon',
   'A stadium megastore, delivered end to end. Under ten weeks from first render to the full store.',
   'Project lead', 'done', 'Installed',
   '<p>The Olympique Lyonnais stadium store, built under adidas Football 3.0. Order #0288.</p>'
@@ -193,20 +206,20 @@ def small(rid, slug, title, sub, stat, statlabel, ctx, chal, did, res, imgs):
     if res: f.append(('Result', res))
     return row(rid, slug, title, sub, 'Project lead', stat, statlabel, facts(f), imgs)
 
-madrid = small('D3', 'madrid', 'Madrid Gran Vía', 'The flagship, end to end.', 'done', 'Delivered', 'adidas Football flagship, floor 1, Gran Vía 21, Madrid.', 'A multi-zone floor: print shop, fitting rooms, concrete FTW wall.', 'Ran floorplan revisions, orders, deliveries and the safety method statement.', None, strip(('madrid', 'Madrid Gran Vía floor plan and visuals')))
-berlin = small('D4', 'berlin', 'Berlin: the Messi Wall', 'The Messi Wall became a consumer center.', 'done', 'Delivered', 'adidas Brand Core Store, Tauentzienstrasse: the football basement.', 'A basement with fixed heights and a feature wall to engineer.', 'Led floorplan revisions A to K, wall engineering files, the order breakdown and the installation plan.', None, strip(('berlin-plan', 'Berlin football basement floor plan')))
-futb = small('D5', 'futbolmania', 'Futbolmanía Madrid', 'A brief that drove three render rounds.', 'done', 'Delivered', 'An existing Futbolmanía store in Madrid, rebuilt for a new product season.', 'Fit three new concepts into a live, already refitted store.', 'Managed the designer brief, focus wall and launch zones through three render rounds.', None, strip(('futbolmania', 'Futbolmanía Madrid render')))
-italy = small('D6', 'italy', 'Italy: nine store orders', 'Nine store orders from one repeatable process.', 'done', 'Delivered', 'Calcio Shop Milan, Sportuno Roma, Intersport Reggio Emilia and partners.', 'Different partner floors, one fixture system, one order format.', 'Took each store from floorplan to order to technical documents, then consolidated the orders.', None, strip(('italy', 'Italian partner store plans')))
-cph = small('D7', 'copenhagen', 'Copenhagen showroom', 'A showroom installed in four days. Order #0027.', 'done', 'Installed', 'adidas Football showroom, second floor, Copenhagen.', 'Floor plan options, an added FTW bay, and strict noise windows for drilling.', 'Brief to floor plan to quotation, then a written installation plan: two trucks, three fitters, one supervisor.', 'Installed and photographed on site.', strip(('copenhagen', 'Copenhagen showroom'), ('copenhagen-2', 'Copenhagen showroom detail')))
-sp = small('D8', 'shoepalace', 'Shoe Palace, Los Angeles', 'A bespoke store in a new market.', 'done', 'Installed', 'adidas shop-in-shops for Shoe Palace, Melrose and Hollywood. A bespoke concept, not the Football system.', 'Bespoke fixtures, US production and a lit facade, all signed off by layout round.', 'Concept rounds, bespoke fixture details, drawings, a quotation of 30+ items, then the on-site completion record.', 'Installed and documented.', strip(('melrose', 'Shoe Palace Melrose'), ('melrose-2', 'Shoe Palace detail'), ('melrose-3', 'Shoe Palace detail')))
+madrid = small('D4', 'madrid', 'Madrid Gran Vía', 'The flagship, end to end.', 'done', 'Delivered', 'adidas Football flagship, floor 1, Gran Vía 21, Madrid.', 'A multi-zone floor: print shop, fitting rooms, concrete FTW wall.', 'Ran floorplan revisions, orders, deliveries and the safety method statement.', None, strip(('madrid', 'Madrid Gran Vía floor plan and visuals')))
+berlin = small('D5', 'berlin', 'Berlin: the Messi Wall', 'The Messi Wall became a consumer center.', 'done', 'Delivered', 'adidas Brand Core Store, Tauentzienstrasse: the football basement.', 'A basement with fixed heights and a feature wall to engineer.', 'Led floorplan revisions A to K, wall engineering files, the order breakdown and the installation plan.', None, strip(('berlin-plan', 'Berlin football basement floor plan')))
+futb = small('D6', 'futbolmania', 'Futbolmanía Madrid', 'A brief that drove three render rounds.', 'done', 'Delivered', 'An existing Futbolmanía store in Madrid, rebuilt for a new product season.', 'Fit three new concepts into a live, already refitted store.', 'Managed the designer brief, focus wall and launch zones through three render rounds.', None, strip(('futbolmania', 'Futbolmanía Madrid render')))
+italy = small('D7', 'italy', 'Italy: nine store orders', 'Nine store orders from one repeatable process.', 'done', 'Delivered', 'Calcio Shop Milan, Sportuno Roma, Intersport Reggio Emilia and partners.', 'Different partner floors, one fixture system, one order format.', 'Took each store from floorplan to order to technical documents, then consolidated the orders.', None, strip(('italy', 'Italian partner store plans')))
+cph = small('D8', 'copenhagen', 'Copenhagen showroom', 'A showroom installed in four days. Order #0027.', 'done', 'Installed', 'adidas Football showroom, second floor, Copenhagen.', 'Floor plan options, an added FTW bay, and strict noise windows for drilling.', 'Brief to floor plan to quotation, then a written installation plan: two trucks, three fitters, one supervisor.', 'Installed and photographed on site.', strip(('copenhagen', 'Copenhagen showroom'), ('copenhagen-2', 'Copenhagen showroom detail')))
+sp = small('D9', 'shoepalace', 'Shoe Palace, Los Angeles', 'A bespoke store in a new market.', 'done', 'Installed', 'adidas shop-in-shops for Shoe Palace, Melrose and Hollywood. A bespoke concept, not the Football system.', 'Bespoke fixtures, US production and a lit facade, all signed off by layout round.', 'Concept rounds, bespoke fixture details, drawings, a quotation of 30+ items, then the on-site completion record.', 'Installed and documented.', strip(('melrose', 'Shoe Palace Melrose'), ('melrose-2', 'Shoe Palace detail'), ('melrose-3', 'Shoe Palace detail')))
 
-van = row('D9', 'van', 'adidas Snowboarding “Man in the Van”',
+van = row('D10', 'van', 'adidas Snowboarding “Man in the Van”',
   'A showroom on four wheels.', 'Project lead', 'done', 'Built',
   '<p>A vehicle that turns into a living room, a showroom and a wax station. A one-off build, from concept to a working truck, under a 3.5 tonne limit.</p>'
   + facts([('Scope', 'Concept, renders, site survey, branding options, flooring, seating, rails and steps, back door and vitrine drawings, invoicing.')]),
   strip(('van-render', 'Van concept render'), ('van-site', 'Van on site')) + strip(('van-interior', 'Van interior'), ('van-vitrine', 'Van vitrine drawing')))
 
-fd = row('D10', 'foundation', 'Foundation, Apple TV+',
+fd = row('D11', 'foundation', 'Foundation, Apple TV+',
   'Two hero vehicles: Flitter and Jet Down. Built in Czechia, for screen.', 'Project lead', 'done', 'Delivered',
   '<p>Full-scale practical vehicles built for <i>Foundation</i> through FLUŌ, the studio I co-founded in Prague. Steel chassis, aluminium and composite bodywork, rolling rigs for live-action plates, delivered stage- and location-ready.</p>'
   + '<p>I led the project: the production team, the timeline and the client relationship, with Pavel Polok as senior production manager.</p>'
@@ -214,7 +227,7 @@ fd = row('D10', 'foundation', 'Foundation, Apple TV+',
   + '<p class="fine">FLUŌ was contracted for production design and creative build support. Foundation, its characters and vehicles, and all related rights belong to Apple. Images are behind-the-scenes photos from the build. No ownership, licensing or endorsement is implied.</p>',
   strip(('fd-flitter-stage', 'Flitter on the soundstage', 'Flitter on the soundstage'), ('fd-flitter-hangar', 'Flitter, raw metal finish', 'Raw metal finish')) + strip(('fd-jetdown-location', 'Jet Down on location', 'Jet Down on location'), ('fd-jetdown-plug', 'Jet Down body plug', 'Body plug')))
 
-mk = row('D11', 'markets', 'The same method, in every market',
+mk = row('D12', 'markets', 'The same method, in every market',
   'Ten regions, one way of running a roll-out.', 'Project lead', 'done', 'Delivered',
   facts([('UK', 'Fulham stadium store, Fulham Putney club shop'), ('France', 'OL Downtown boutique, Toulon, Lille, Orgeval, seven Intersport orders'), ('Spain', 'Valencia FC Megastore, Soloporteros, Benitosport, Base Bacete'), ('DACH, NL, TR', 'Karstadt Bremen, Jelmoli Zurich, Sport 2000 Rotterdam, Beyoğlu'), ('China', 'Guangzhou Tianhe City, the first China football store')]),
   facts([('JD FTW', '17 stores in 8 Western European countries'), ('USA', 'Shoe Palace Melrose and Hollywood, Modell’s floor planning, Queens, NYC'), ('Nordics', 'Copenhagen showroom, Torshov Sport Oslo'), ('Germany, Austria', 'Runners Point: Cologne, Munich, Nuremberg, Berlin, Vienna'), ('Programmes', 'Boost storytelling, Reebok FitHub, Harrods Kids, Liverpool Mexico City')]))
@@ -313,7 +326,7 @@ HERO = '''
 NOW = sheet('s-w', 'now', 'White', 'Now', 1, 'In the shop right now.', 'Rows open into the case. Start with the first one.', gen)
 BRANDS = sheet('s-b', 'brands', 'Blue', 'Creative direction', 2, 'Brands I direct.', 'Creative director and designer, end to end: from the mark to the label to the shelf and the feed.', xe + vl)
 PRODUCTS = sheet('s-p', 'products', 'Pink', 'AI products', 3, 'Products, with AI doing the heavy lifting.', 'Three products at different stages. I bring scope, a plan, a team and a date: the part that gets AI work from demo to something people use.', eva + hb + va)
-DELIVERY = sheet('s-y', 'delivery', 'Yellow', 'Programme delivery', 4, 'Where the method was proved.', 'Retail programmes and one-off builds across ten regions. One tracker, one revision log, one site record.', adi + ol + madrid + berlin + futb + italy + cph + sp + van + fd + mk)
+DELIVERY = sheet('s-y', 'delivery', 'Yellow', 'Programme delivery', 4, 'Where the method was proved.', 'Retail programmes and one-off builds across ten regions. One tracker, one revision log, one site record.', adi + fl + ol + madrid + berlin + futb + italy + cph + sp + van + fd + mk)
 CAMPAIGNS = sheet('s-g', 'campaigns', 'Green', 'Campaigns', 5, 'Campaigns that ship, in every market.', 'Senior Account and Project Lead at Optimist on automotive, sport and lifestyle campaigns: films, key visuals, social and web.', tdf + iaa + emo + iihf + el)
 
 LAST = '''

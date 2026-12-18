@@ -31,8 +31,8 @@ out=re.sub(r'<a class="lang" href="es/" hreflang="es" lang="es" aria-label="[^"]
 out=out.replace('<html lang="en">','<html lang="es">')
 HEAD=[('<title>Luis Báez — Project and product lead, building with AI</title>','<title>Luis Báez — Líder de proyectos y producto, construyendo con IA</title>'),
 ('content="Luis Báez is a project and product lead with 13+ years of client leadership and multi-market delivery (adidas, ŠKODA, IIHF) who now builds AI-enabled products and runs his own food and content brands. Based in Valencia, Spain."','content="Luis Báez es líder de proyectos y producto con más de 13 años de liderazgo con clientes y entrega en múltiples mercados (adidas, ŠKODA, IIHF) que ahora crea productos con IA y dirige sus propias marcas de alimentación y contenido. Con base en Valencia, España."'),
-('content="Luis Báez — I ship things. This is the run sheet."','content="Luis Báez — Entrego cosas. Esta es la hoja de rodaje."'),
-('content="Project and product lead: multi-market delivery, AI-enabled products, and brands I run myself."','content="Líder de proyectos y producto: entrega en múltiples mercados, productos con IA y marcas que dirijo yo mismo."'),
+('content="Luis Báez — Project and product lead"','content="Luis Báez — Líder de proyectos y producto"'),
+('content="Every project is a row you can open: retail roll-outs across 12 markets, AI products in build, and brands I run myself."','content="Cada proyecto es una fila que puedes abrir: despliegues retail en 12 mercados, productos de IA en construcción y marcas que dirijo yo mismo."'),
 ('<link rel="canonical" href="https://luimabt.github.io/">','<link rel="canonical" href="https://luimabt.github.io/es/">'),
 ('<meta property="og:url" content="https://luimabt.github.io/">','<meta property="og:url" content="https://luimabt.github.io/es/">'),
 ('<meta property="og:locale" content="en_GB">','<meta property="og:locale" content="es_ES">'),

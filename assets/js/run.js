@@ -11,6 +11,15 @@
   tick();setInterval(tick,15000);
   var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 
+  /* Light event counting (GoatCounter, no cookies). Safe if the script is blocked. */
+  function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0)track('click-email');
+    else if(h==='#generator')track('click-see-what-im-building');
+    else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)track('out-'+h.replace(/^https?:\/\//,'').split('/')[0]);
+  });
   /* Rows open into cases */
   var rows=[].slice.call(document.querySelectorAll('.row'));
   function setOpen(r,open){
@@ -22,6 +31,7 @@
     b.addEventListener('click',function(){
       var open=!r.classList.contains('open');
       setOpen(r,open);
+      if(open)track('open-'+r.id);
       if(open&&history.replaceState)history.replaceState(null,'','#'+r.id);
     });
   });

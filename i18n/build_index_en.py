@@ -398,6 +398,7 @@ LAST = '''
 </section>
 </main>
 <script src="assets/js/run.js"></script>
+<script data-goatcounter="https://luimabt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
